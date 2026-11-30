@@ -274,25 +274,51 @@ async init() {
     });
   },
 
+  getDefault3DPositions() {
+    return {
+      main:[52, 26],
+      principal:[56, 40],
+      washroom:[56, 45],
+      cse101:[65, 86],
+      cse302:[65, 86],
+      cse:[65, 86],
+      hod:[65, 86],
+      library:[21, 39],
+      canteen:[28, 57],
+      parking:[47, 13],
+      park:[51, 56]
+    };
+  },
+
   render3DMarkers() {
     const host = $("#map3dMarkers");
     if (!host) return;
-    const positions = {
-      main:[52,35], cse101:[20,35], cse302:[20,35], library:[77,35],
-      canteen:[91,47], hod:[20,31], principal:[57,35], parking:[78,78],
-      washroom:[55,39], park:[50,60], cse:[20,35]
-    };
-    const minLat = 15.1382, maxLat = 15.1404, minLng = 76.9202, maxLng = 76.9226;
+    const defaults = this.getDefault3DPositions();
+    const hasCustom3D = this.places.some(p => (Array.isArray(p.map3dPos) && p.map3dPos.length === 2) || p.map3dVisible === true);
+    const shownKeys = new Set();
+
     host.innerHTML = this.places
-      .filter(p => positions[p.id] || (Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng))))
-      .map(p => {
-        let [x, y] = positions[p.id] || [];
-        if (x === undefined || y === undefined) {
-          const lat = Number(p.lat), lng = Number(p.lng);
-          x = Math.max(8, Math.min(92, ((lng - minLng) / (maxLng - minLng)) * 100));
-          y = Math.max(10, Math.min(90, (1 - (lat - minLat) / (maxLat - minLat)) * 100));
+      .filter(p => {
+        if (p.map3dVisible === false) return false;
+        const hasPos = (Array.isArray(p.map3dPos) && p.map3dPos.length === 2) || Boolean(defaults[p.id]);
+        if (!hasPos) return false;
+        if (p.map3dVisible === true) return true;
+        if (!hasCustom3D) {
+          const pos = defaults[p.id];
+          const key = `${pos[0]}_${pos[1]}_${p.id.startsWith("cse") || p.id === "hod" ? "cse" : p.id}`;
+          if (shownKeys.has(key)) return false;
+          shownKeys.add(key);
         }
-        return `<button class="map3d-marker" style="left:${x}%;top:${y}%" onclick="app.showDetails('${this.escapeAttr(p.id)}')" aria-label="Open ${this.escapeAttr(p.name)}">${this.escape(p.name)}</button>`;
+        return true;
+      })
+      .map(p => {
+        const rawPos = (Array.isArray(p.map3dPos) && p.map3dPos.length === 2) ? p.map3dPos : defaults[p.id];
+        const x = Math.max(4, Math.min(96, Number(rawPos[0]) || 50));
+        const y = Math.max(6, Math.min(96, Number(rawPos[1]) || 50));
+        const fallbackLabel = (!p.map3dLabel && !hasCustom3D && (p.id === "cse101" || p.id === "cse302" || p.id === "hod"))
+          ? "Computer Science Department"
+          : (p.map3dLabel || p.name);
+        return `<button class="map3d-marker" style="left:${x}%;top:${y}%" onclick="app.showDetails('${this.escapeAttr(p.id)}')" aria-label="Open ${this.escapeAttr(fallbackLabel)}">${this.escape(fallbackLabel)}</button>`;
       }).join("");
   },
 
@@ -1116,9 +1142,244 @@ async init() {
   renderAdmin(){
     $("#adminContent").innerHTML=`
       <div class="stats"><div><b>${this.places.length}</b><span>Locations</span></div><div><b>${this.campusRoutes.length}</b><span>Campus paths</span></div><div><b>${JSON.parse(localStorage.getItem("campus_favorites")||"[]").length}</b><span>Saved</span></div></div>
-      <div class="admin-actions"><button class="primary-btn" onclick="app.newPlace()">＋ Add location</button><button class="primary-btn" onclick="app.openIndoorMapManager()">🏢 Indoor Maps</button><button class="primary-btn" onclick="app.openRouteManager()">🛣️ Campus Routes</button><button class="secondary-btn" onclick="app.exportData()">Export JSON</button><label class="secondary-btn file-label">Import JSON<input type="file" accept=".json" onchange="app.importData(event)" hidden></label><button class="danger-btn" onclick="app.resetData()">Reset demo data</button></div>
+      <div class="admin-actions"><button class="primary-btn" onclick="app.newPlace()">＋ Add location</button><button class="primary-btn" onclick="app.open3DMarkerManager()">🏫 3D Map Buttons</button><button class="primary-btn" onclick="app.openIndoorMapManager()">🏢 Indoor Maps</button><button class="primary-btn" onclick="app.openRouteManager()">🛣️ Campus Routes</button><button class="secondary-btn" onclick="app.exportData()">Export JSON</button><label class="secondary-btn file-label">Import JSON<input type="file" accept=".json" onchange="app.importData(event)" hidden></label><button class="danger-btn" onclick="app.resetData()">Reset demo data</button></div>
       <div class="admin-list">${this.places.map(p=>`<div class="admin-row"><div><b>${this.escape(p.name)}</b><small>${this.escape(p.category)} · ${this.escape(p.building)}</small></div><button onclick="app.editPlace('${p.id}')">Edit</button><button class="danger-text" onclick="app.deletePlace('${p.id}')">Delete</button></div>`).join("")}</div>`;
   },
+  open3DMarkerManager(){
+    const existing = document.getElementById('marker3dManagerModal');
+    if (existing) existing.remove();
+    const defaults = this.getDefault3DPositions();
+    const draftPlaces = this.places.map(p => ({
+      ...p,
+      map3dPos: (Array.isArray(p.map3dPos) && p.map3dPos.length === 2) ? [...p.map3dPos] : (defaults[p.id] ? [...defaults[p.id]] : [50, 50]),
+      map3dVisible: p.map3dVisible !== undefined ? Boolean(p.map3dVisible) : Boolean(defaults[p.id]),
+      map3dLabel: p.map3dLabel || ""
+    }));
+    let selectedId = draftPlaces.find(p => p.map3dVisible)?.id || draftPlaces[0]?.id || "";
+
+    const modal = document.createElement('div');
+    modal.id = 'marker3dManagerModal';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.72);padding:16px;box-sizing:border-box;';
+
+    const esc = v => this.escape(String(v ?? ''));
+    const attr = v => this.escapeAttr(String(v ?? ''));
+
+    modal.innerHTML = `<div style="width:min(1120px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.35);box-sizing:border-box">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+        <div>
+          <h3 style="margin:0;font-size:20px">🏫 3D Campus Map Button Editor</h3>
+          <p style="margin:5px 0 0;color:#64748b;font-size:12px">Select a location, then click anywhere on the 3D campus image (or drag its blue pill) to place it accurately.</p>
+        </div>
+        <button type="button" data-close style="border:0;background:#f1f5f9;border-radius:9px;font-size:22px;width:36px;height:36px;cursor:pointer">×</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px;align-items:start" data-editor-grid>
+        <div>
+          <div data-stage style="position:relative;background:#0b1220;border-radius:14px;overflow:hidden;line-height:0;border:2px solid #cbd5e1;cursor:crosshair;user-select:none">
+            <img src="media/campus-3d-map.png" alt="3D Campus Map Preview" draggable="false" style="width:100%;height:auto;display:block;pointer-events:none">
+            <div data-stage-markers style="position:absolute;inset:0"></div>
+          </div>
+          <small style="display:block;color:#64748b;margin-top:7px;font-size:11px">Tip: Click directly on a building roof/entrance to move the selected blue button there, or drag any visible button.</small>
+        </div>
+
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px">
+          <label style="display:block;font-size:11px;font-weight:800;color:#475569">SELECT LOCATION TO EDIT
+            <select data-place-select style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-size:13px">
+              ${draftPlaces.map(p => `<option value="${attr(p.id)}" ${p.id === selectedId ? 'selected' : ''}>${esc(p.name)} (${esc(p.building || p.category)})</option>`).join('')}
+            </select>
+          </label>
+
+          <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:700;color:#0f172a;cursor:pointer">
+            <input type="checkbox" data-visible-check style="width:16px;height:16px">
+            Show blue button on 3D map
+          </label>
+
+          <label style="display:block;margin-top:12px;font-size:11px;font-weight:800;color:#475569">BUTTON LABEL ON 3D MAP (OPTIONAL)
+            <input type="text" data-label-input placeholder="Leave blank to use location name" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;box-sizing:border-box;font-size:13px">
+          </label>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+            <label style="font-size:11px;font-weight:800;color:#475569">LEFT POSITION (%)
+              <input type="number" step="0.5" min="2" max="98" data-x-input style="display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;box-sizing:border-box">
+            </label>
+            <label style="font-size:11px;font-weight:800;color:#475569">TOP POSITION (%)
+              <input type="number" step="0.5" min="4" max="98" data-y-input style="display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;box-sizing:border-box">
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button type="button" class="primary-btn" style="flex:1" data-save-all>💾 Save & Sync 3D Buttons</button>
+            <button type="button" class="secondary-btn" data-reset-defaults>Reset Defaults</button>
+          </div>
+
+          <div style="margin-top:14px;border-top:1px solid #e2e8f0;padding-top:10px">
+            <b style="font-size:11px;color:#475569;display:block;margin-bottom:6px">ACTIVE 3D BUTTONS (<span data-active-count>0</span>)</b>
+            <div data-active-list style="max-height:170px;overflow:auto;display:grid;gap:5px"></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+    document.body.appendChild(modal);
+    document.body.style.overflow = 'hidden';
+
+    const grid = modal.querySelector('[data-editor-grid]');
+    if (window.innerWidth < 820) grid.style.gridTemplateColumns = '1fr';
+
+    const stage = modal.querySelector('[data-stage]');
+    const stageMarkers = modal.querySelector('[data-stage-markers]');
+    const placeSelect = modal.querySelector('[data-place-select]');
+    const visibleCheck = modal.querySelector('[data-visible-check]');
+    const labelInput = modal.querySelector('[data-label-input]');
+    const xInput = modal.querySelector('[data-x-input]');
+    const yInput = modal.querySelector('[data-y-input]');
+    const activeCount = modal.querySelector('[data-active-count]');
+    const activeList = modal.querySelector('[data-active-list]');
+
+    const getSelected = () => draftPlaces.find(p => p.id === selectedId) || draftPlaces[0];
+
+    const syncControls = () => {
+      const sel = getSelected();
+      if (!sel) return;
+      placeSelect.value = sel.id;
+      visibleCheck.checked = Boolean(sel.map3dVisible);
+      labelInput.value = sel.map3dLabel || '';
+      xInput.value = Number(sel.map3dPos[0]).toFixed(1);
+      yInput.value = Number(sel.map3dPos[1]).toFixed(1);
+    };
+
+    const renderStage = () => {
+      const visiblePlaces = draftPlaces.filter(p => p.map3dVisible);
+      activeCount.textContent = String(visiblePlaces.length);
+      stageMarkers.innerHTML = visiblePlaces.map(p => {
+        const isSel = p.id === selectedId;
+        const lbl = p.map3dLabel || p.name;
+        return `<button type="button" data-pill-id="${attr(p.id)}" style="position:absolute;left:${p.map3dPos[0]}%;top:${p.map3dPos[1]}%;transform:translate(-50%,-100%);border:${isSel ? '2px solid #facc15' : '0'};background:${isSel ? '#ea580c' : '#2563eb'};color:#fff;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.45);cursor:grab;white-space:nowrap;z-index:${isSel ? 20 : 10}">${esc(lbl)}</button>`;
+      }).join('');
+
+      activeList.innerHTML = visiblePlaces.map(p => {
+        const isSel = p.id === selectedId;
+        const lbl = p.map3dLabel || p.name;
+        return `<div data-list-id="${attr(p.id)}" style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:${isSel ? '#eff6ff' : '#fff'};border:1px solid ${isSel ? '#93c5fd' : '#e2e8f0'};font-size:11px;cursor:pointer">
+          <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(lbl)}</span>
+          <small style="color:#64748b;flex:none;margin-left:6px">${Number(p.map3dPos[0]).toFixed(0)}%, ${Number(p.map3dPos[1]).toFixed(0)}%</small>
+        </div>`;
+      }).join('') || '<small style="color:#64748b">No buttons enabled on 3D map.</small>';
+
+      stageMarkers.querySelectorAll('[data-pill-id]').forEach(btn => {
+        btn.addEventListener('pointerdown', e => {
+          e.stopPropagation();
+          selectedId = btn.dataset.pillId;
+          syncControls();
+          renderStage();
+          const onMove = ev => {
+            const rect = stage.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const nx = Math.max(3, Math.min(97, ((ev.clientX - rect.left) / rect.width) * 100));
+            const ny = Math.max(5, Math.min(97, ((ev.clientY - rect.top) / rect.height) * 100));
+            const sel = getSelected();
+            if (sel) {
+              sel.map3dPos = [Number(nx.toFixed(1)), Number(ny.toFixed(1))];
+              sel.map3dVisible = true;
+              syncControls();
+              renderStage();
+            }
+          };
+          const onUp = () => {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+          };
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+        });
+      });
+
+      activeList.querySelectorAll('[data-list-id]').forEach(row => {
+        row.onclick = () => {
+          selectedId = row.dataset.listId;
+          syncControls();
+          renderStage();
+        };
+      });
+    };
+
+    stage.addEventListener('click', e => {
+      if (e.target.closest('[data-pill-id]')) return;
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = Math.max(3, Math.min(97, ((e.clientX - rect.left) / rect.width) * 100));
+      const ny = Math.max(5, Math.min(97, ((e.clientY - rect.top) / rect.height) * 100));
+      const sel = getSelected();
+      if (!sel) return;
+      sel.map3dPos = [Number(nx.toFixed(1)), Number(ny.toFixed(1))];
+      sel.map3dVisible = true;
+      syncControls();
+      renderStage();
+    });
+
+    placeSelect.onchange = () => {
+      selectedId = placeSelect.value;
+      syncControls();
+      renderStage();
+    };
+    visibleCheck.onchange = () => {
+      const sel = getSelected();
+      if (sel) { sel.map3dVisible = visibleCheck.checked; renderStage(); }
+    };
+    labelInput.oninput = () => {
+      const sel = getSelected();
+      if (sel) { sel.map3dLabel = labelInput.value.trim(); renderStage(); }
+    };
+    xInput.oninput = () => {
+      const sel = getSelected();
+      const val = parseFloat(xInput.value);
+      if (sel && Number.isFinite(val)) { sel.map3dPos[0] = Math.max(2, Math.min(98, val)); renderStage(); }
+    };
+    yInput.oninput = () => {
+      const sel = getSelected();
+      const val = parseFloat(yInput.value);
+      if (sel && Number.isFinite(val)) { sel.map3dPos[1] = Math.max(4, Math.min(98, val)); renderStage(); }
+    };
+
+    modal.querySelector('[data-reset-defaults]').onclick = () => {
+      draftPlaces.forEach(p => {
+        p.map3dPos = defaults[p.id] ? [...defaults[p.id]] : [50, 50];
+        p.map3dVisible = Boolean(defaults[p.id]);
+        p.map3dLabel = '';
+      });
+      syncControls();
+      renderStage();
+      this.toast('Reset 3D map buttons to default layout. Click Save to apply.');
+    };
+
+    modal.querySelector('[data-save-all]').onclick = async () => {
+      const saveBtn = modal.querySelector('[data-save-all]');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving…';
+      this.places = draftPlaces.map(p => ({
+        ...p,
+        map3dPos: [Number(p.map3dPos[0]), Number(p.map3dPos[1])],
+        map3dVisible: Boolean(p.map3dVisible),
+        map3dLabel: String(p.map3dLabel || '').trim()
+      }));
+      const ok = await this.save();
+      this.render3DMarkers();
+      saveBtn.disabled = false;
+      saveBtn.textContent = '💾 Save & Sync 3D Buttons';
+      if (ok) {
+        this.toast('3D map buttons saved and synced!');
+        close();
+      }
+    };
+
+    const close = () => { modal.remove(); document.body.style.overflow = ''; };
+    modal.querySelector('[data-close]').onclick = close;
+    modal.onclick = e => { if (e.target === modal) close(); };
+
+    syncControls();
+    renderStage();
+  },
+
   openIndoorMapManager(){
     const existing=document.getElementById('indoorManagerModal');
     if(existing) existing.remove();
@@ -1579,7 +1840,7 @@ async init() {
   },
   async savePlace(id,modal){
     const oldPlace=this.places.find(x=>x.id===id)||null;
-    const p={id};["name","category","description","building","floor","room"].forEach(k=>p[k]=$("#f_"+k).value.trim());
+    const p={...(oldPlace||{}),id};["name","category","description","building","floor","room"].forEach(k=>p[k]=$("#f_"+k).value.trim());
     p.lat=parseFloat($("#f_lat").value);p.lng=parseFloat($("#f_lng").value);
     if(!p.name||!Number.isFinite(p.lat)||!Number.isFinite(p.lng)){this.toast("Name and valid coordinates are required.");return;}
 
