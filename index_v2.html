@@ -47,8 +47,8 @@
 /* Production upgrade */
 .skip-link{position:fixed;left:12px;top:-60px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:9px;z-index:6000;font-weight:800}
 .skip-link:focus{top:12px}
-.map-3d-wrap{position:relative;background:#0b1220;border-radius:18px;overflow:hidden;line-height:0;box-shadow:0 12px 30px #0f172a22}
-.map-3d-image{width:100%;height:auto;max-height:75vh;object-fit:contain;display:block}
+.map-3d-wrap{position:relative;background:#0b1220;border-radius:18px;overflow:hidden;line-height:0;width:100%;min-height:min(72vh,640px);box-shadow:0 12px 30px #0f172a22}
+.map-3d-image{width:100%;height:min(72vh,640px);object-fit:fill;display:block}
 .map-3d-overlay{position:absolute;inset:0;pointer-events:none}
 .map3d-marker{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:800;box-shadow:0 5px 16px #0005;cursor:pointer;white-space:nowrap}
 .map3d-marker:before{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:5px solid transparent;border-top-color:#2563eb;border-bottom:0}
