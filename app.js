@@ -282,10 +282,18 @@ async init() {
       canteen:[91,47], hod:[20,31], principal:[57,35], parking:[78,78],
       washroom:[55,39], park:[50,60], cse:[20,35]
     };
-    host.innerHTML = this.places.map(p => {
-      const pos = positions[p.id] || [50,50];
-      return `<button class="map3d-marker" style="left:${pos[0]}%;top:${pos[1]}%" onclick="app.showDetails('${p.id}')" aria-label="Open ${this.escapeAttr(p.name)}">${this.escape(p.name)}</button>`;
-    }).join("");
+    const minLat = 15.1382, maxLat = 15.1404, minLng = 76.9202, maxLng = 76.9226;
+    host.innerHTML = this.places
+      .filter(p => positions[p.id] || (Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng))))
+      .map(p => {
+        let [x, y] = positions[p.id] || [];
+        if (x === undefined || y === undefined) {
+          const lat = Number(p.lat), lng = Number(p.lng);
+          x = Math.max(8, Math.min(92, ((lng - minLng) / (maxLng - minLng)) * 100));
+          y = Math.max(10, Math.min(90, (1 - (lat - minLat) / (maxLat - minLat)) * 100));
+        }
+        return `<button class="map3d-marker" style="left:${x}%;top:${y}%" onclick="app.showDetails('${this.escapeAttr(p.id)}')" aria-label="Open ${this.escapeAttr(p.name)}">${this.escape(p.name)}</button>`;
+      }).join("");
   },
 
   setMapStyle(style) {
@@ -1027,7 +1035,16 @@ async init() {
           this.addChat('bot',`<div class="ai-map-result"><b>${this.escape(ctx.map.building)} · ${this.escape(ctx.map.floor)}</b><div class="ai-map-stage"><img src="${ctx.map.image}" alt="Relevant indoor floor map"></div></div>`,true);
         }
       }else{
-        this.addChat('bot','I could not analyze that request right now. Try a room name such as “LH-01”, a lab name, or a building/floor.');
+        const qLower = q.toLowerCase();
+        const matches = (Array.isArray(this.places) ? this.places : []).filter(p =>
+          [p.name, p.category, p.building, p.floor, p.room, p.description].filter(Boolean).join(' ').toLowerCase().includes(qLower)
+        ).slice(0, 4);
+        if (matches.length) {
+          const summary = matches.map(m => `${m.name} (${m.building}, ${m.floor}${m.room ? ' · ' + m.room : ''})`).join('; ');
+          this.addChat('bot', `Matching campus locations: ${summary}. Tap a location card or open the map to navigate.`);
+        } else {
+          this.addChat('bot','I could not reach the AI service right now. Try searching for a specific room or building name such as “LH-01”, “Central Library”, or “CSE Block”.');
+        }
       }
       console.warn('Indoor AI fallback:',e);
     }
