@@ -60,7 +60,7 @@ const app = {
   routeEditLayer: null,
 
   currentPlacesCategory: "All",
-async init() {
+  async init() {
     const cached = JSON.parse(localStorage.getItem("campus_places") || "null");
     this.places = (Array.isArray(cached) && cached.length) ? cached : DEFAULT_PLACES;
     try {
@@ -118,88 +118,118 @@ async init() {
     });
   },
 
-  async loadPlacesFromServer(){
-    try{
-      const res=await fetch("/api/campus-locations",{cache:"no-store"});
-      if(!res.ok) throw new Error("load failed");
-      const data=await res.json();
-      if(Array.isArray(data.places)){
-        this.places=data.places;
-        localStorage.setItem("campus_places",JSON.stringify(this.places));
-      }
-    }catch(e){ /* Keep cached/default data when the server is unavailable. */ }
+  isCacheFresh(key, maxAgeMs = 15 * 60 * 1000) {
+    try {
+      const ts = Number(localStorage.getItem(key) || 0);
+      return ts > 0 && (Date.now() - ts) < maxAgeMs;
+    } catch { return false; }
   },
-  async loadRoutesFromServer(){
-    try{
-      const res=await fetch("/api/campus-routes",{cache:"no-store"});
-      if(!res.ok) throw new Error("route load failed");
-      const data=await res.json();
-      if(Array.isArray(data.routes)){
-        this.campusRoutes=data.routes;
-        localStorage.setItem("campus_routes",JSON.stringify(this.campusRoutes));
-        if(this.map)this.renderCampusRoutes();
+  markCacheFresh(key) {
+    try { localStorage.setItem(key, String(Date.now())); } catch {}
+  },
+  clearCacheFresh(key) {
+    try { localStorage.removeItem(key); } catch {}
+  },
+
+  async loadPlacesFromServer(force = false) {
+    if (!force && !this.adminToken && this.isCacheFresh("campus_places_ts") && Array.isArray(this.places) && this.places.length) {
+      return;
+    }
+    try {
+      const url = force ? `/api/campus-locations?t=${Date.now()}` : "/api/campus-locations";
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("load failed");
+      const data = await res.json();
+      if (Array.isArray(data.places)) {
+        this.places = data.places;
+        localStorage.setItem("campus_places", JSON.stringify(this.places));
       }
-    }catch(e){
-      try{ this.campusRoutes=JSON.parse(localStorage.getItem("campus_routes")||"[]"); }catch{ this.campusRoutes=[]; }
+      this.markCacheFresh("campus_places_ts");
+    } catch (e) { /* Keep cached/default data when the server is unavailable. */ }
+  },
+  async loadRoutesFromServer(force = false) {
+    if (!force && !this.adminToken && this.isCacheFresh("campus_routes_ts") && Array.isArray(this.campusRoutes)) {
+      return;
+    }
+    try {
+      const url = force ? `/api/campus-routes?t=${Date.now()}` : "/api/campus-routes";
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("route load failed");
+      const data = await res.json();
+      if (Array.isArray(data.routes)) {
+        this.campusRoutes = data.routes;
+        localStorage.setItem("campus_routes", JSON.stringify(this.campusRoutes));
+        if (this.map) this.renderCampusRoutes();
+      }
+      this.markCacheFresh("campus_routes_ts");
+    } catch (e) {
+      try { this.campusRoutes = JSON.parse(localStorage.getItem("campus_routes") || "[]"); } catch { this.campusRoutes = []; }
     }
   },
-  async loadIndoorMapsFromServer(){
-    try{
-      const res=await fetch("/api/indoor-maps",{cache:"no-store"});
-      if(!res.ok) throw new Error("indoor map load failed");
-      const data=await res.json();
-      if(Array.isArray(data.maps)){
-        this.indoorMaps=data.maps;
-        localStorage.setItem("campus_indoor_maps_v2",JSON.stringify(this.indoorMaps));
+  async loadIndoorMapsFromServer(force = false) {
+    if (!force && !this.adminToken && this.isCacheFresh("campus_indoor_maps_ts") && Array.isArray(this.indoorMaps)) {
+      return;
+    }
+    try {
+      const url = force ? `/api/indoor-maps?t=${Date.now()}` : "/api/indoor-maps";
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("indoor map load failed");
+      const data = await res.json();
+      if (Array.isArray(data.maps)) {
+        this.indoorMaps = data.maps;
+        localStorage.setItem("campus_indoor_maps_v2", JSON.stringify(this.indoorMaps));
         this.applyIndoorMaps();
       }
-    }catch(e){
-      try{this.indoorMaps=JSON.parse(localStorage.getItem("campus_indoor_maps_v2")||"[]");}catch{this.indoorMaps=[];}
+      this.markCacheFresh("campus_indoor_maps_ts");
+    } catch (e) {
+      try { this.indoorMaps = JSON.parse(localStorage.getItem("campus_indoor_maps_v2") || "[]"); } catch { this.indoorMaps = []; }
       this.applyIndoorMaps();
     }
   },
-  applyIndoorMaps(){
+  applyIndoorMaps() {
     // Rebuild admin-managed building entries from current indoorMaps so deletions take effect immediately.
-    const adminBuildings=new Set((this.indoorMaps||[]).map(m=>String(m?.building||'').trim()).filter(Boolean));
-    for(const key of Object.keys(BUILDING_GUIDES)){
-      if(adminBuildings.has(key)) delete BUILDING_GUIDES[key];
+    const adminBuildings = new Set((this.indoorMaps || []).map(m => String(m?.building || '').trim()).filter(Boolean));
+    for (const key of Object.keys(BUILDING_GUIDES)) {
+      if (adminBuildings.has(key)) delete BUILDING_GUIDES[key];
     }
-    for(const m of this.indoorMaps||[]){
-      if(!m?.building||!m?.floor||!m?.image) continue;
-      const bName=String(m.building).trim();
-      const fName=String(m.floor).trim();
-      const existing=BUILDING_GUIDES[bName] || {title:bName,source:m.source||"Admin uploaded",floors:[],maps:{},image:m.image,note:m.note||"Indoor floor map uploaded by the campus administrator."};
-      existing.title=existing.title||bName;
-      existing.maps=existing.maps||{};
-      if(!existing.floors.some(f=>this.normalizeIndoorValue(f)===this.normalizeIndoorValue(fName))) existing.floors.push(fName);
-      existing.maps[fName]=m.image;
-      existing.image=existing.maps[existing.floors[0]]||m.image;
-      existing.source=m.source||existing.source||"Admin uploaded";
-      existing.note=m.note||existing.note||"Indoor floor map uploaded by the campus administrator.";
-      BUILDING_GUIDES[bName]=existing;
+    for (const m of this.indoorMaps || []) {
+      if (!m?.building || !m?.floor || !m?.image) continue;
+      const bName = String(m.building).trim();
+      const fName = String(m.floor).trim();
+      const existing = BUILDING_GUIDES[bName] || { title: bName, source: m.source || "Admin uploaded", floors: [], maps: {}, image: m.image, note: m.note || "Indoor floor map uploaded by the campus administrator." };
+      existing.title = existing.title || bName;
+      existing.maps = existing.maps || {};
+      if (!existing.floors.some(f => this.normalizeIndoorValue(f) === this.normalizeIndoorValue(fName))) existing.floors.push(fName);
+      existing.maps[fName] = m.image;
+      existing.image = existing.maps[existing.floors[0]] || m.image;
+      existing.source = m.source || existing.source || "Admin uploaded";
+      existing.note = m.note || existing.note || "Indoor floor map uploaded by the campus administrator.";
+      BUILDING_GUIDES[bName] = existing;
     }
   },
-  async saveRoutes(){
-    localStorage.setItem("campus_routes",JSON.stringify(this.campusRoutes));
-    if(this.map)this.renderCampusRoutes();
-    if(!this.adminToken){this.toast("Routes saved on this device. Log in as admin to sync.");return false;}
-    try{
-      const res=await fetch("/api/campus-routes",{method:"PUT",headers:{"Content-Type":"application/json","x-admin-token":this.adminToken},body:JSON.stringify({routes:this.campusRoutes})});
-      if(res.status===401){sessionStorage.removeItem("admin_token");this.adminToken="";this.toast("Admin session expired. Please log in again.");return false;}
-      if(!res.ok) throw new Error("route save failed");
+  async saveRoutes() {
+    localStorage.setItem("campus_routes", JSON.stringify(this.campusRoutes));
+    this.markCacheFresh("campus_routes_ts");
+    if (this.map) this.renderCampusRoutes();
+    if (!this.adminToken) { this.toast("Routes saved on this device. Log in as admin to sync."); return false; }
+    try {
+      const res = await fetch("/api/campus-routes", { method: "PUT", headers: { "Content-Type": "application/json", "x-admin-token": this.adminToken }, body: JSON.stringify({ routes: this.campusRoutes }) });
+      if (res.status === 401) { sessionStorage.removeItem("admin_token"); this.adminToken = ""; this.toast("Admin session expired. Please log in again."); return false; }
+      if (!res.ok) throw new Error("route save failed");
       return true;
-    }catch(e){this.toast("Routes saved locally, but server sync failed.");return false;}
+    } catch (e) { this.toast("Routes saved locally, but server sync failed."); return false; }
   },
 
-  async save(){
-    localStorage.setItem("campus_places",JSON.stringify(this.places));
-    if(!this.adminToken){ this.toast("Saved on this device. Log in as admin to sync across devices."); return false; }
-    try{
-      const res=await fetch("/api/campus-locations",{method:"PUT",headers:{"Content-Type":"application/json","x-admin-token":this.adminToken},body:JSON.stringify({places:this.places})});
-      if(res.status===401){sessionStorage.removeItem("admin_token");this.adminToken="";this.toast("Admin session expired. Please log in again to sync.");return false;}
-      if(!res.ok) throw new Error("save failed");
+  async save() {
+    localStorage.setItem("campus_places", JSON.stringify(this.places));
+    this.markCacheFresh("campus_places_ts");
+    if (!this.adminToken) { this.toast("Saved on this device. Log in as admin to sync across devices."); return false; }
+    try {
+      const res = await fetch("/api/campus-locations", { method: "PUT", headers: { "Content-Type": "application/json", "x-admin-token": this.adminToken }, body: JSON.stringify({ places: this.places }) });
+      if (res.status === 401) { sessionStorage.removeItem("admin_token"); this.adminToken = ""; this.toast("Admin session expired. Please log in again to sync."); return false; }
+      if (!res.ok) throw new Error("save failed");
       return true;
-    }catch(e){this.toast("Saved locally, but server sync failed.");return false;}
+    } catch (e) { this.toast("Saved locally, but server sync failed."); return false; }
   },
 
   show(id, options = {}) {
@@ -836,8 +866,6 @@ async init() {
     return (toDeg(Math.atan2(y,x))+360)%360;
   },
 
-
-
   formatStep(step){
     const m=step.maneuver||{};
     const type=m.type||"continue", mod=m.modifier||"straight";
@@ -1122,7 +1150,7 @@ async init() {
       this.closeAdmin();
       this.renderAdmin();
       this.show("admin");
-      Promise.allSettled([this.loadPlacesFromServer(), this.loadIndoorMapsFromServer()]).then(()=>this.renderAdmin());
+      Promise.allSettled([this.loadPlacesFromServer(true), this.loadIndoorMapsFromServer(true)]).then(()=>this.renderAdmin());
     }catch(e){
       this.toast(e?.name==="AbortError"?"Login timed out. Please try again.":"Admin login is temporarily unavailable.");
     }finally{
@@ -1684,6 +1712,7 @@ async init() {
     this.indoorMaps=this.indoorMaps.filter(m=>!(this.normalizeIndoorValue(m.building)===bKey&&this.normalizeIndoorValue(m.floor)===fKey)&&m.id!==enriched.id);
     this.indoorMaps.push(enriched);
     localStorage.setItem("campus_indoor_maps_v2",JSON.stringify(this.indoorMaps));
+    this.markCacheFresh("campus_indoor_maps_ts");
     this.applyIndoorMaps();
     if(!this.adminToken){this.toast("Map saved on this device. Log in as admin to sync.");return true;}
     try{
@@ -1694,7 +1723,7 @@ async init() {
         try{const errData=await res.json();if(errData?.error)errMsg=errData.error;}catch{}
         throw new Error(errMsg);
       }
-      await this.loadIndoorMapsFromServer();
+      await this.loadIndoorMapsFromServer(true);
       return true;
     }catch(e){
       this.indoorMaps=old;
@@ -1714,13 +1743,14 @@ async init() {
       localStorage.setItem("campus_places",JSON.stringify(this.places));
     }
     localStorage.setItem("campus_indoor_maps_v2",JSON.stringify(this.indoorMaps));
+    this.markCacheFresh("campus_indoor_maps_ts");
     this.applyIndoorMaps();
     if(!this.adminToken){this.toast("Deleted on this device. Log in as admin to sync.");return true;}
     try{
       const res=await fetch(`/api/indoor-maps?id=${encodeURIComponent(id)}`,{method:"DELETE",headers:{"x-admin-token":this.adminToken}});
       if(res.status===401)throw new Error("session");
       if(!res.ok)throw new Error("delete failed");
-      await this.loadIndoorMapsFromServer();
+      await this.loadIndoorMapsFromServer(true);
       if(affectedPlaces) await this.save();
       this.toast("Indoor map deleted.");
       return true;
@@ -1887,4 +1917,3 @@ async init() {
 };
 
 document.addEventListener("DOMContentLoaded",()=>app.init());
-
