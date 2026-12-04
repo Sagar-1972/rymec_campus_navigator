@@ -39,6 +39,7 @@ const app = {
   routeLine: null,
   routePassedLine: null,
   navigationStarted: false,
+  navigationPaused: false,
   campusRouteLayer: null,
   deferredInstall: null,
   currentLocation: null,
@@ -250,6 +251,7 @@ const app = {
       this.clearNavigationLayers();
       this.navigationDestination = null;
       this.navigationStarted = false;
+      this.navigationPaused = false;
       this.setMapStyle("3d");
       this.render3DMarkers();
       setTimeout(() => this.map.invalidateSize(), 150);
@@ -574,9 +576,10 @@ const app = {
     return guide.floors.length ? guide : null;
   },
 
-  openIndoorGuide(building, floor){
-    const guide=this.buildingGuideFor({building,floor});
+  openIndoorGuide(building, floor, place = null){
+    const guide=this.buildingGuideFor(place || {building,floor});
     if(!guide){this.toast("No floor plan has been attached for this building yet.");return;}
+    document.querySelector('.indoor-modal-card')?.closest('.modal')?.remove();
     const selected=(guide.floors.find(f=>this.normalizeIndoorValue(f)===this.normalizeIndoorValue(floor)) || floor || guide.floors[0]);
     const modal=document.createElement("div");
     modal.className="modal";
@@ -643,7 +646,7 @@ const app = {
   installNavigationStyles(){
     if(document.getElementById('nav-live-style'))return;
     const style=document.createElement('style');style.id='nav-live-style';
-    style.textContent='.nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.nav-actions .primary-btn,.nav-actions .secondary-btn{padding:9px 12px;font-size:12px}.nav-stop-btn{color:#b91c1c;border-color:#fecaca;background:#fff}.map-3d-note{pointer-events:none}.indoor-guide{margin:16px 0;background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:15px}.indoor-guide h3{margin:0 0 5px;font-size:16px}.indoor-guide p{margin:0;color:#64748b;font-size:12px;line-height:1.5}.floor-chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.floor-chip{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:8px 11px;font-size:11px;font-weight:800;cursor:pointer}.floor-chip.active{background:#0f172a;color:#fff;border-color:#0f172a}.indoor-plan{width:100%;max-height:62vh;object-fit:contain;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin-top:8px}.indoor-source{font-size:10px;color:#94a3b8;margin-top:8px}.indoor-modal-card{width:min(1050px,100%)}';
+    style.textContent='.nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.nav-actions .primary-btn,.nav-actions .secondary-btn{padding:9px 12px;font-size:12px}.nav-stop-btn{color:#b91c1c;border-color:#fecaca;background:#fff}.nav-pause-btn{color:#0f172a;background:#fde68a;border-color:#f59e0b}.nav-paused{background:#1e293b;border:1px solid #f59e0b}.map-3d-note{pointer-events:none}.indoor-guide{margin:16px 0;background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:15px}.indoor-guide h3{margin:0 0 5px;font-size:16px}.indoor-guide p{margin:0;color:#64748b;font-size:12px;line-height:1.5}.floor-chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.floor-chip{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:8px 11px;font-size:11px;font-weight:800;cursor:pointer}.floor-chip.active{background:#0f172a;color:#fff;border-color:#0f172a}.indoor-plan{width:100%;max-height:62vh;object-fit:contain;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin-top:8px}.indoor-source{font-size:10px;color:#94a3b8;margin-top:8px}.indoor-modal-card{width:min(1050px,100%)}';
     document.head.appendChild(style);
   },
 
@@ -675,6 +678,7 @@ const app = {
     this.show("map");
     this.navigationDestination=p;
     this.navigationStarted=false;
+    this.navigationPaused=false;
     this.stopNavigation(false);
     this.clearNavigationLayers();
     this.setMapStyle("satellite");
@@ -700,6 +704,7 @@ const app = {
     this.navigationDestination._arrived=false;
     this.arrivalStableCount=0;
     this.lastArrivalDistance=Infinity;
+    this.navigationPaused=false;
     this.navigationStarted=true;
     this.showNavigationLoading(p);
     if(this.currentLocation) this.buildRoute(p,true); else this.locate(()=>this.buildRoute(p,true));
@@ -707,19 +712,61 @@ const app = {
 
   showNavigationReady(p){
     $("#routePanel").hidden=false;
-    $("#routePanel").classList.remove('nav-arrived');
+    $("#routePanel").classList.remove('nav-arrived','nav-paused');
     const guide=this.buildingGuideFor(p);
-    $("#routePanel").innerHTML=`<div class="nav-direction"><div class="nav-turn">🧭</div><div class="nav-copy"><strong>Navigate to ${this.escape(p.name)}</strong><small>${guide?`${this.escape(p.building)} · ${this.escape(p.floor||"Floor not specified")} — outdoor route first, then use the indoor guide.`:"Press Start Navigation to use live GPS."}</small></div></div><div class="nav-actions"><button type="button" class="primary-btn" onclick="app.startNavigation(app.navigationDestination)">▶ Start Navigation</button>${guide?`<button type="button" class="secondary-btn" onclick="app.openIndoorGuide('${this.escapeAttr(p.building)}','${this.escapeAttr(p.floor)}')">🏢 Indoor Guide</button>`:""}<button type="button" class="secondary-btn nav-stop-btn" onclick="app.stopNavigation(true)">⏹ Stop</button></div>`;
+    $("#routePanel").innerHTML=`<div class="nav-direction"><div class="nav-turn">🧭</div><div class="nav-copy"><strong>Navigate to ${this.escape(p.name)}</strong><small>${guide?`${this.escape(p.building)} · ${this.escape(p.floor||"Floor not specified")} — outdoor route first, then indoor map opens on arrival.`:"Press Start Navigation to use live GPS."}</small></div></div><div class="nav-actions"><button type="button" class="primary-btn" onclick="app.startNavigation(app.navigationDestination)">▶ Start Navigation</button>${guide?`<button type="button" class="secondary-btn" onclick="app.openIndoorGuide('${this.escapeAttr(p.building)}','${this.escapeAttr(p.floor)}',app.navigationDestination)">🏢 Indoor Guide</button>`:""}<button type="button" class="secondary-btn" onclick="app.stopNavigation(true)">✕ Close</button></div>`;
+  },
+
+  pauseNavigation(){
+    if(!this.navigationDestination || (!this.navigationStarted && !this.navigationRoute))return;
+    if(this.navigationWatchId!==null){navigator.geolocation.clearWatch(this.navigationWatchId);this.navigationWatchId=null;}
+    this.navigationStarted=false;
+    this.navigationPaused=true;
+    this.showNavigationPaused(this.navigationDestination);
+    this.toast("Navigation paused.");
+  },
+
+  resumeNavigation(){
+    if(!this.navigationDestination)return;
+    this.navigationPaused=false;
+    this.navigationStarted=true;
+    const panel=$("#routePanel");
+    if(panel) panel.classList.remove('nav-paused');
+    if(this.navigationRoute && this.currentLocation){
+      this.startWatchingLocation();
+      if(this.navigationSteps.length) this.updateNavigationInstruction();
+      else this.showSimpleActiveNavigation(this.navigationDestination, this.navigationRouteSource || 'Campus route');
+      const nearest=this.nearestRouteIndex(this.currentLocation);
+      if(nearest>=0) this.updateMovingRouteLine(nearest);
+      this.toast("Navigation resumed.");
+      return;
+    }
+    this.startNavigation(this.navigationDestination);
+  },
+
+  showNavigationPaused(p){
+    const panel=$("#routePanel");
+    if(!panel)return;
+    panel.hidden=false;
+    panel.classList.remove('nav-arrived');
+    panel.classList.add('nav-paused');
+    const step=this.navigationSteps?.[this.navigationStepIndex];
+    const stepHint=step?`Paused at: ${this.formatStep(step)}`:"Live GPS tracking is paused.";
+    const totalCoords=this.navigationRoute?.geometry?.coordinates?.length||0;
+    const nearest=this.currentLocation?this.nearestRouteIndex(this.currentLocation):-1;
+    const pct=(nearest>=0 && totalCoords>1)?Math.max(0,Math.min(100,(nearest/(totalCoords-1))*100)):0;
+    panel.innerHTML=`<div class="nav-direction"><div class="nav-turn">⏸</div><div class="nav-copy"><strong>Navigation paused · ${this.escape(p.name)}</strong><small>${this.escape(stepHint)}</small></div></div><div class="nav-progress"><i id="navProgress" style="width:${pct}%"></i></div><div class="nav-actions"><button type="button" class="primary-btn" onclick="app.resumeNavigation()">▶ Resume</button><button type="button" class="secondary-btn nav-stop-btn" onclick="app.stopNavigation(false)">⏹ Stop</button><button type="button" class="secondary-btn" onclick="app.stopNavigation(true)">✕ Close</button></div>`;
   },
 
   stopNavigation(clearPanel=true) {
     if(this.navigationWatchId!==null){navigator.geolocation.clearWatch(this.navigationWatchId);this.navigationWatchId=null;}
     this.navigationStarted=false;
+    this.navigationPaused=false;
     this.navigationRoute=null;
     this.navigationSteps=[];
     this.navigationStepIndex=0;
     this.clearNavigationLayers();
-    if(clearPanel){const panel=$("#routePanel");if(panel){panel.hidden=true;panel.classList.remove('nav-arrived');}}
+    if(clearPanel){const panel=$("#routePanel");if(panel){panel.hidden=true;panel.classList.remove('nav-arrived','nav-paused');}}
     else if(this.navigationDestination) this.showNavigationReady(this.navigationDestination);
   },
 
@@ -730,8 +777,8 @@ const app = {
 
   showNavigationLoading(p){
     $("#routePanel").hidden=false;
-    $("#routePanel").classList.remove('nav-arrived');
-    $("#routePanel").innerHTML=`<div class="nav-direction"><div class="nav-turn">🧭</div><div class="nav-copy"><strong>Finding route to ${this.escape(p.name)}</strong><small>Getting your live location and campus route…</small></div></div><div class="nav-actions"><button type="button" class="secondary-btn nav-stop-btn" onclick="app.stopNavigation(true)">⏹ Stop</button></div>`;
+    $("#routePanel").classList.remove('nav-arrived','nav-paused');
+    $("#routePanel").innerHTML=`<div class="nav-direction"><div class="nav-turn">🧭</div><div class="nav-copy"><strong>Finding route to ${this.escape(p.name)}</strong><small>Getting your live location and campus route…</small></div></div><div class="nav-actions"><button type="button" class="secondary-btn nav-stop-btn" onclick="app.stopNavigation(false)">⏹ Stop</button><button type="button" class="secondary-btn" onclick="app.stopNavigation(true)">✕ Close</button></div>`;
   },
 
   ensureUserMarker(){
@@ -763,7 +810,7 @@ const app = {
     } else {
       this.userAccuracyCircle.setLatLng(this.currentLocation).setRadius(accuracy);
     }
-    if(this.navigationDestination && this.navigationRoute){
+    if(this.navigationDestination && this.navigationRoute && this.navigationStarted && !this.navigationPaused){
       const distance=this.map.distance(this.currentLocation,[this.navigationDestination.lat,this.navigationDestination.lng]);
       const accuracy=Math.max(5,Number(pos.coords.accuracy||20));
       // GPS can report a position several metres away from the real user. Do not
@@ -882,8 +929,14 @@ const app = {
     return text;
   },
 
+  showSimpleActiveNavigation(p, source='Campus route'){
+    $("#routePanel").hidden=false;
+    $("#routePanel").classList.remove('nav-arrived','nav-paused');
+    $("#routePanel").innerHTML=`<div class="nav-direction"><div class="nav-turn">🧭</div><div class="nav-copy"><strong>${this.escape(source)} to ${this.escape(p.name)}</strong><small>Route ready</small></div></div><div class="nav-actions"><button type="button" class="secondary-btn nav-pause-btn" onclick="app.pauseNavigation()">⏸ Pause</button><button type="button" class="secondary-btn nav-stop-btn" onclick="app.stopNavigation(false)">⏹ Stop</button></div>`;
+  },
+
   updateNavigationInstruction(){
-    if(!this.navigationSteps.length || !this.navigationRoute)return;
+    if(!this.navigationSteps.length || !this.navigationRoute || this.navigationPaused)return;
     const idx=this.nearestRouteIndex(this.currentLocation);
     let next=this.navigationStepIndex;
     while(next<this.navigationSteps.length-1){
@@ -902,7 +955,8 @@ const app = {
     const distanceText=d<1000 ? `${Math.round(d)} m` : `${(d/1000).toFixed(1)} km`;
     const total=this.navigationSteps.length;
     $("#routePanel").hidden=false;
-    $("#routePanel").innerHTML=`<div class="nav-direction"><div class="nav-turn">${icon}</div><div class="nav-copy"><strong>${this.escape(text)}</strong><small>${distanceText} · Step ${Math.min(next+1,total)} of ${total}</small></div></div><div class="nav-progress"><i id="navProgress"></i></div><div class="nav-actions"><button type="button" class="secondary-btn nav-stop-btn" onclick="app.stopNavigation(true)">⏹ Stop Navigation</button></div>`;
+    $("#routePanel").classList.remove('nav-arrived','nav-paused');
+    $("#routePanel").innerHTML=`<div class="nav-direction"><div class="nav-turn">${icon}</div><div class="nav-copy"><strong>${this.escape(text)}</strong><small>${distanceText} · Step ${Math.min(next+1,total)} of ${total}</small></div></div><div class="nav-progress"><i id="navProgress"></i></div><div class="nav-actions"><button type="button" class="secondary-btn nav-pause-btn" onclick="app.pauseNavigation()">⏸ Pause</button><button type="button" class="secondary-btn nav-stop-btn" onclick="app.stopNavigation(false)">⏹ Stop</button></div>`;
     const nearest=this.nearestRouteIndex(this.currentLocation);
     if(nearest>=0 && this.navigationRoute.geometry.coordinates.length>1){$("#navProgress").style.width=(nearest/(this.navigationRoute.geometry.coordinates.length-1)*100)+"%";}
   },
@@ -910,13 +964,20 @@ const app = {
   reachedDestination(distance){
     if(this.navigationDestination?._arrived)return;
     if(this.navigationDestination)this.navigationDestination._arrived=true;
-    const name=this.navigationDestination?.name||'your destination';
+    const destination=this.navigationDestination;
+    const name=destination?.name||'your destination';
     this.stopNavigation(false);
     $("#routePanel").hidden=false;
     $("#routePanel").classList.add('nav-arrived');
-    const destination=this.navigationDestination; const guide=this.buildingGuideFor(destination);
-    $("#routePanel").innerHTML=`<div class="nav-direction"><div class="nav-turn">✓</div><div class="nav-copy"><strong>🎉 Reached the destination!</strong><small>You have arrived at ${this.escape(name)}.</small></div></div><div class="nav-actions">${guide?`<button type="button" class="primary-btn" onclick="app.openIndoorGuide('${this.escapeAttr(destination.building)}','${this.escapeAttr(destination.floor)}')">🏢 Open ${this.escape(destination.floor||"Floor")} Guide</button>`:""}<button type="button" class="secondary-btn nav-stop-btn" onclick="app.stopNavigation(true)">⏹ Stop Navigation</button></div>`;
+    const guide=this.buildingGuideFor(destination);
+    const hasAnyIndoorMaps=Array.isArray(this.indoorMaps) && this.indoorMaps.length>0;
+    const indoorBtn=guide
+      ? `<button type="button" class="primary-btn" onclick="app.openIndoorGuide('${this.escapeAttr(destination.building)}','${this.escapeAttr(destination.floor)}',app.navigationDestination)">🏢 Open ${this.escape(destination.floor||"Floor")} Guide</button>`
+      : (hasAnyIndoorMaps ? `<button type="button" class="primary-btn" onclick="app.openIndoorMapsForUsers()">🏢 Open Indoor Maps</button>` : "");
+    $("#routePanel").innerHTML=`<div class="nav-direction"><div class="nav-turn">✓</div><div class="nav-copy"><strong>🎉 Reached the destination!</strong><small>You have arrived at ${this.escape(name)}.</small></div></div><div class="nav-actions">${indoorBtn}<button type="button" class="secondary-btn" onclick="app.stopNavigation(false)">🧭 Navigate Again</button><button type="button" class="secondary-btn" onclick="app.stopNavigation(true)">✕ Close</button></div>`;
     this.toast(`Reached ${name}`);
+    if(guide) this.openIndoorGuide(destination.building, destination.floor, destination);
+    else if(hasAnyIndoorMaps) this.openIndoorMapsForUsers();
   },
 
   distanceMeters(a,b){
@@ -945,21 +1006,26 @@ const app = {
     const coords=[this.currentLocation,...path.indices.map(i=>graph.nodes[i]),[p.lat,p.lng]];const route={geometry:{type:'LineString',coordinates:coords.map(c=>[c[1],c[0]])},distance:path.distance+s.distance+e.distance,duration:(path.distance+s.distance+e.distance)/1.25};route.steps=this.makeCampusSteps(coords);return route;
   },
   async buildRoute(p,live=false) {
-    const [lat,lng]=this.currentLocation;$("#routePanel").hidden=false;$("#routePanel").classList.remove('nav-arrived');$("#routePanel").innerHTML="Finding the best campus route…";
+    const [lat,lng]=this.currentLocation;
+    this.showNavigationLoading(p);
     try{
       let route=await this.buildCampusRoute(p);let source='Campus route';
       if(!route){
         source='Online road route';
         const url=`https://router.project-osrm.org/route/v1/driving/${lng},${lat};${p.lng},${p.lat}?overview=full&steps=true&geometries=geojson`;const r=await fetch(url);const data=await r.json();if(!data.routes?.length)throw new Error();route=data.routes[0];
       }
-      this.lastRerouteAt=Date.now();this.navigationRoute=route;this.navigationSteps=route.steps||route.legs?.[0]?.steps||[];this.navigationStepIndex=0;
+      if(!this.navigationStarted || this.navigationPaused || this.navigationDestination?.id!==p.id)return;
+      this.lastRerouteAt=Date.now();this.navigationRoute=route;this.navigationRouteSource=source;this.navigationSteps=route.steps||route.legs?.[0]?.steps||[];this.navigationStepIndex=0;
       this.clearNavigationLayers();
       const initialCoords=route.geometry?.coordinates||[];
       if(initialCoords.length>1){this.routeLine=L.polyline(initialCoords.map(c=>[c[1],c[0]]),{weight:7,color:'#2563eb',opacity:.95,lineCap:'round',lineJoin:'round'}).addTo(this.map);this.map.fitBounds(this.routeLine.getBounds(),{padding:[30,30]});}
       this.startWatchingLocation();this.updateNavigationInstruction();this.updateMovingRouteLine(0);
-      if(!this.navigationSteps.length)$("#routePanel").innerHTML=`<b>${source} to ${this.escape(p.name)}</b><span>Route ready</span>`;
+      if(!this.navigationSteps.length) this.showSimpleActiveNavigation(p, source);
       else {const badge=document.createElement('small');badge.textContent=source;badge.style.cssText='display:block;margin-top:6px;color:#93c5fd;font-weight:700';$("#routePanel").appendChild(badge);}
-    }catch(e){$("#routePanel").innerHTML=`<b>Navigation</b><span>Could not calculate a route. You can still use the map marker at ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}.</span>`;}
+    }catch(e){
+      if(!this.navigationStarted || this.navigationPaused)return;
+      $("#routePanel").innerHTML=`<div class="nav-direction"><div class="nav-turn">⚠</div><div class="nav-copy"><strong>Navigation</strong><small>Could not calculate a route. You can still use the map marker at ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}.</small></div></div><div class="nav-actions"><button type="button" class="primary-btn" onclick="app.startNavigation(app.navigationDestination)">↻ Retry</button><button type="button" class="secondary-btn nav-stop-btn" onclick="app.stopNavigation(false)">⏹ Stop</button><button type="button" class="secondary-btn" onclick="app.stopNavigation(true)">✕ Close</button></div>`;
+    }
   },
 
   isFavorite(id){return JSON.parse(localStorage.getItem("campus_favorites")||"[]").includes(id);},

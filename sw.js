@@ -1,7 +1,7 @@
 // RYMEC Campus Navigator — Service Worker
 // Provides offline caching for core assets and fallbacks
 
-const CACHE_NAME = 'rymec-nav-v1';
+const CACHE_NAME = 'rymec-nav-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
