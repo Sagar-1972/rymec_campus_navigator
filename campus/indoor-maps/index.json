@@ -96,18 +96,6 @@
     "updatedAt": "2026-12-04T16:04:23.247Z"
   },
   {
-    "id": "im_1796400628725_ajau",
-    "building": "computer science building",
-    "floor": "Ground Floor",
-    "title": "computer science building",
-    "source": "75043.jpg",
-    "note": "Indoor floor map for Ground Floor.",
-    "imagePath": "campus/indoor-maps/computer-science-building-Ground-Floor-im_1796400628725_ajau.webp",
-    "contentType": "image/webp",
-    "sizeBytes": 83838,
-    "updatedAt": "2026-12-04T16:10:31.938Z"
-  },
-  {
     "id": "im_1795513381519",
     "building": "PG building",
     "floor": "1st Floor",
@@ -202,5 +190,17 @@
     "contentType": "image/webp",
     "sizeBytes": 60022,
     "updatedAt": "2026-12-04T16:28:57.619Z"
+  },
+  {
+    "id": "im_1796402388480_7icd",
+    "building": "computer science building",
+    "floor": "Ground Floor",
+    "title": "computer science building",
+    "source": "87901.jpg",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/computer-science-building-Ground-Floor-im_1796402388480_7icd.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 70912,
+    "updatedAt": "2026-12-04T16:39:53.027Z"
   }
 ]
