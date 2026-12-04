@@ -202,5 +202,17 @@
     "contentType": "image/webp",
     "sizeBytes": 70912,
     "updatedAt": "2026-12-04T16:39:53.027Z"
+  },
+  {
+    "id": "im_1796402526374_7zvr",
+    "building": "computer science building",
+    "floor": "1st Floor",
+    "title": "computer science building",
+    "source": "87905.jpg",
+    "note": "Indoor floor map for 1st Floor.",
+    "imagePath": "campus/indoor-maps/computer-science-building-1st-Floor-im_1796402526374_7zvr.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 32818,
+    "updatedAt": "2026-12-04T16:42:09.070Z"
   }
 ]
