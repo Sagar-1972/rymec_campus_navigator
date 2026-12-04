@@ -9,4 +9,4 @@ Indoor floor maps are now **admin-managed only**. The old bundled floor maps hav
 5. Upload a JPG/PNG/WebP floor map.
 6. Use Replace or Delete for existing admin-uploaded maps.
 
-Uploaded maps are stored through Vercel Blob when `BLOB_READ_WRITE_TOKEN` is configured.
+Uploaded maps are stored in your configured GitHub storage repository when `GITHUB_TOKEN` and `GITHUB_STORAGE_REPO` are configured.

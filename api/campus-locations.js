@@ -1,5 +1,5 @@
-import { put, get } from '@vercel/blob';
 import crypto from 'node:crypto';
+import { getStoredJson, putStoredFile } from './_storage.js';
 
 const PATH = 'campus/locations.json';
 
@@ -31,20 +31,14 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
 
     try {
-      const result = await get(PATH, { access: 'private' });
-      if (!result) {
+      const places = await getStoredJson(PATH);
+      if (places === null) {
         return res.status(200).json({ ok: true, places: null, source: 'default' });
       }
-
-      const text = await new Response(result.stream).text();
-      const places = JSON.parse(text);
       if (!Array.isArray(places)) throw new Error('Stored locations are invalid');
 
       return res.status(200).json({ ok: true, places, source: 'server' });
     } catch (e) {
-      if (String(e?.message || '').toLowerCase().includes('not found')) {
-        return res.status(200).json({ ok: true, places: null, source: 'default' });
-      }
       console.error(e);
       return res.status(500).json({ ok: false, error: 'Unable to load campus locations' });
     }
@@ -64,14 +58,9 @@ export default async function handler(req, res) {
       }
 
       const payload = JSON.stringify(places, null, 2);
-      const blob = await put(PATH, payload, {
-        access: 'private',
-        addRandomSuffix: false,
-        contentType: 'application/json',
-        allowOverwrite: true
-      });
+      const stored = await putStoredFile(PATH, payload, `Update campus locations (${places.length} places)`);
 
-      return res.status(200).json({ ok: true, count: places.length, pathname: blob.pathname });
+      return res.status(200).json({ ok: true, count: places.length, pathname: stored.pathname });
     } catch (e) {
       console.error(e);
       return res.status(500).json({ ok: false, error: 'Unable to save campus locations' });

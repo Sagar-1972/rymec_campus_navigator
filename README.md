@@ -1,21 +1,25 @@
 # RYMEC Campus Navigator — Shared Location Sync Build
 
-This build keeps the existing Campus Navigator UI and exact-location tools, and adds shared cross-device location storage using Vercel Blob Private Storage.
+This build keeps the existing Campus Navigator UI and exact-location tools, and uses free GitHub repository storage for shared cross-device location, route, and indoor map storage.
 
 ## Vercel setup
 
-1. Connect the project to a Vercel Blob store.
-2. Create the store as **Private**.
-3. Enable **Add a read-write token env var to this connection** if Vercel offers that option. New Vercel connections may instead use OIDC automatically; the current `@vercel/blob` SDK supports both.
+1. Create a GitHub repository (or a dedicated branch such as `campus-data`) to store campus data.
+2. Create a GitHub Personal Access Token with **Contents: Read and write** permission for that repository.
+3. Add these Vercel Environment Variables:
+   - `GITHUB_TOKEN` — your GitHub Personal Access Token
+   - `GITHUB_STORAGE_REPO` — `owner/repo` (for example, `Sagar-1972/rymec-campus-data`)
+   - `GITHUB_STORAGE_BRANCH` — branch name (optional, defaults to `main`; use a separate repo or non-production branch so admin edits don't trigger Vercel rebuilds)
 4. Keep the existing `ADMIN_PASSWORD` environment variable.
-5. Redeploy after connecting the store so the deployment receives the storage configuration.
+5. Redeploy after adding the environment variables so the deployment receives the storage configuration.
 
 ## How it works
 
 - Admin login is handled by `/api/admin-login`.
 - A short-lived admin token is issued after successful login.
-- `/api/campus-locations` reads and writes `campus/locations.json` in the private Blob store.
-- Reads use `useCache: false` so the latest saved coordinates are visible immediately across devices.
+- `/api/campus-locations` reads and writes `campus/locations.json` in the configured GitHub storage repository.
+- `/api/campus-routes` reads and writes `campus/routes.json` in the configured GitHub storage repository.
+- `/api/indoor-maps` reads and writes `campus/indoor-maps/index.json` and uploaded map images in the configured GitHub storage repository.
 - Browser `localStorage` remains only as a fallback/cache; it is not the shared database.
 
 ## Exact location tools

@@ -10,7 +10,7 @@ This folder is already the website root. Do NOT deploy the parent folder as a ne
    Username: admin
    Password: admin123
 5. For production, set ADMIN_PASSWORD in Vercel Environment Variables.
-6. Indoor Maps uses Vercel Blob for persistent storage. Create/connect a Vercel Blob store to this project so BLOB_READ_WRITE_TOKEN is available before using Upload / Replace Map.
+6. Locations, routes, and Indoor Maps use GitHub repository storage for persistent storage. Set GITHUB_TOKEN and GITHUB_STORAGE_REPO (and optionally GITHUB_STORAGE_BRANCH) in Vercel Environment Variables before using Upload / Replace Map or saving locations/routes.
 
 Admin Dashboard contains:
 - Add location

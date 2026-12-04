@@ -22,8 +22,7 @@
   "author": "Sagar-1972",
   "license": "MIT",
   "dependencies": {
-    "@vercel/speed-insights": "^2.0.0",
-    "@vercel/blob": "^2.6.1"
+    "@vercel/speed-insights": "^2.0.0"
   },
   "devDependencies": {
     "@types/leaflet": "^1.9.0",
