@@ -36,18 +36,6 @@
     "updatedAt": "2026-12-04T15:56:15.109Z"
   },
   {
-    "id": "im_1796399824613",
-    "building": "Main Block",
-    "floor": "1st Floor",
-    "title": "Main Block",
-    "source": "Principal Office — uploaded while adding location",
-    "note": "Indoor floor map for 1st Floor.",
-    "imagePath": "campus/indoor-maps/Main-Block-1st-Floor-im_1796399824613.webp",
-    "contentType": "image/webp",
-    "sizeBytes": 148818,
-    "updatedAt": "2026-12-04T15:57:07.389Z"
-  },
-  {
     "id": "im_1795511252465",
     "building": "GIRLS WAITING HALL",
     "floor": "Ground Floor",
