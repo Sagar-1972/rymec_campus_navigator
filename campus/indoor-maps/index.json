@@ -34,5 +34,17 @@
     "contentType": "image/webp",
     "sizeBytes": 147482,
     "updatedAt": "2026-12-04T15:48:38.910Z"
+  },
+  {
+    "id": "im_1796399565051_wrqr",
+    "building": "main building",
+    "floor": "2nd Floor",
+    "title": "main building",
+    "source": "87648.png",
+    "note": "Indoor floor map for 2nd Floor.",
+    "imagePath": "campus/indoor-maps/main-building-2nd-Floor-im_1796399565051_wrqr.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 147482,
+    "updatedAt": "2026-12-04T15:52:48.238Z"
   }
 ]
