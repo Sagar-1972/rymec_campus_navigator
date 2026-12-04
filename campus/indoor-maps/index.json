@@ -26,13 +26,13 @@
   {
     "id": "im_1794904552204",
     "building": "Main Block",
-    "floor": "First floor",
+    "floor": "Second floor",
     "title": "Main Block",
     "source": "Main Block — uploaded while adding location",
-    "note": "Indoor floor map for First floor.",
-    "imagePath": "campus/indoor-maps/Main-Block-First-floor-im_1794904552204.webp",
+    "note": "Indoor floor map for Second floor.",
+    "imagePath": "campus/indoor-maps/Main-Block-Second-floor-im_1794904552204.webp",
     "contentType": "image/webp",
-    "sizeBytes": 147914,
-    "updatedAt": "2026-12-04T15:47:37.124Z"
+    "sizeBytes": 147482,
+    "updatedAt": "2026-12-04T15:48:38.910Z"
   }
 ]
