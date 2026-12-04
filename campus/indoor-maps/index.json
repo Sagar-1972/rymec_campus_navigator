@@ -166,5 +166,17 @@
     "contentType": "image/webp",
     "sizeBytes": 147914,
     "updatedAt": "2026-12-04T16:21:23.947Z"
+  },
+  {
+    "id": "im_1796401304385",
+    "building": "Main Block",
+    "floor": "Ground Floor",
+    "title": "Main Block",
+    "source": "Chairman Office — uploaded while adding location",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/Main-Block-Ground-Floor-im_1796401304385.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 148818,
+    "updatedAt": "2026-12-04T16:21:47.191Z"
   }
 ]
