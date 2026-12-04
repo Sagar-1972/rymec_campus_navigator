@@ -96,18 +96,6 @@
     "updatedAt": "2026-12-04T16:04:23.247Z"
   },
   {
-    "id": "im_1796400416185_1kdk",
-    "building": "main building",
-    "floor": "Ground Floor",
-    "title": "main building",
-    "source": "87650.png",
-    "note": "Indoor floor map for Ground Floor.",
-    "imagePath": "campus/indoor-maps/main-building-Ground-Floor-im_1796400416185_1kdk.webp",
-    "contentType": "image/webp",
-    "sizeBytes": 148818,
-    "updatedAt": "2026-12-04T16:06:59.727Z"
-  },
-  {
     "id": "im_1796400628725_ajau",
     "building": "computer science building",
     "floor": "Ground Floor",
@@ -178,5 +166,17 @@
     "contentType": "image/webp",
     "sizeBytes": 148818,
     "updatedAt": "2026-12-04T16:23:17.379Z"
+  },
+  {
+    "id": "im_1796401432260",
+    "building": "main building",
+    "floor": "Ground Floor",
+    "title": "main building",
+    "source": "PLACEMENT OFFICE — uploaded while adding location",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/main-building-Ground-Floor-im_1796401432260.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 148818,
+    "updatedAt": "2026-12-04T16:24:06.657Z"
   }
 ]
