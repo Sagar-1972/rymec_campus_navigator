@@ -1,0 +1,14 @@
+[
+  {
+    "id": "im_1796397846683_xhcz",
+    "building": "CSE Block",
+    "floor": "Ground Floor",
+    "title": "CSE Block",
+    "source": "campus-3d-map.png",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/CSE-Block-Ground-Floor-im_1796397846683_xhcz.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 846614,
+    "updatedAt": "2026-12-04T15:23:59.336Z"
+  }
+]
