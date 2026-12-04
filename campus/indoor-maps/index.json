@@ -34,5 +34,17 @@
     "contentType": "image/webp",
     "sizeBytes": 147482,
     "updatedAt": "2026-12-04T15:52:48.238Z"
+  },
+  {
+    "id": "im_1791283634852",
+    "building": "Canteen",
+    "floor": "Ground Floor",
+    "title": "Canteen",
+    "source": "College Canteen — uploaded while adding location",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/Canteen-Ground-Floor-im_1791283634852.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 49864,
+    "updatedAt": "2026-12-04T15:54:59.394Z"
   }
 ]
