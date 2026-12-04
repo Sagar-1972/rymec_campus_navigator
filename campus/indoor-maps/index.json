@@ -156,18 +156,6 @@
     "updatedAt": "2026-12-04T16:21:04.026Z"
   },
   {
-    "id": "im_1796220114982",
-    "building": "main building",
-    "floor": "1st Floor",
-    "title": "main building",
-    "source": "ELECTRONICS AND COMMUNICATION — uploaded while adding location",
-    "note": "Indoor floor map for 1st Floor.",
-    "imagePath": "campus/indoor-maps/main-building-1st-Floor-im_1796220114982.webp",
-    "contentType": "image/webp",
-    "sizeBytes": 147914,
-    "updatedAt": "2026-12-04T16:21:23.947Z"
-  },
-  {
     "id": "im_1796401329437",
     "building": "Main Block",
     "floor": "Ground Floor",
@@ -178,5 +166,17 @@
     "contentType": "image/webp",
     "sizeBytes": 148818,
     "updatedAt": "2026-12-04T16:22:13.984Z"
+  },
+  {
+    "id": "im_1796357847781",
+    "building": "main building",
+    "floor": "1st Floor",
+    "title": "main building",
+    "source": "PHYSICS LAB — uploaded while adding location",
+    "note": "Indoor floor map for 1st Floor.",
+    "imagePath": "campus/indoor-maps/main-building-1st-Floor-im_1796357847781.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 148818,
+    "updatedAt": "2026-12-04T16:22:33.738Z"
   }
 ]
