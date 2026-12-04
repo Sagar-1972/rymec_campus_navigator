@@ -549,7 +549,8 @@
       50
     ],
     "map3dVisible": false,
-    "map3dLabel": ""
+    "map3dLabel": "",
+    "indoorMapId": "im_1796401432260"
   },
   {
     "id": "p1796358968953",
