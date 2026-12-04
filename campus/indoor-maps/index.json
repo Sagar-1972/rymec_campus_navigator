@@ -142,5 +142,17 @@
     "contentType": "image/webp",
     "sizeBytes": 83838,
     "updatedAt": "2026-12-04T16:10:31.938Z"
+  },
+  {
+    "id": "im_1795513381519",
+    "building": "PG building",
+    "floor": "1st Floor",
+    "title": "PG building",
+    "source": "PG BLOCK — uploaded while adding location",
+    "note": "Indoor floor map for 1st Floor.",
+    "imagePath": "campus/indoor-maps/PG-building-1st-Floor-im_1795513381519.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 158912,
+    "updatedAt": "2026-12-04T16:12:59.034Z"
   }
 ]
