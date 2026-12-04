@@ -190,5 +190,17 @@
     "contentType": "image/webp",
     "sizeBytes": 115988,
     "updatedAt": "2026-12-04T16:28:04.835Z"
+  },
+  {
+    "id": "im_1796401734545_n0fx",
+    "building": "Electrical Block",
+    "floor": "1st Floor",
+    "title": "Electrical Block",
+    "source": "87638.png",
+    "note": "Indoor floor map for 1st Floor.",
+    "imagePath": "campus/indoor-maps/Electrical-Block-1st-Floor-im_1796401734545_n0fx.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 60022,
+    "updatedAt": "2026-12-04T16:28:57.619Z"
   }
 ]
