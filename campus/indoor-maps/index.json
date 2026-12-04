@@ -120,18 +120,6 @@
     "updatedAt": "2026-12-04T16:07:39.747Z"
   },
   {
-    "id": "im_1796400484992_7is5",
-    "building": "main building",
-    "floor": "2nd Floor",
-    "title": "main building",
-    "source": "87648.png",
-    "note": "Indoor floor map for 2nd Floor.",
-    "imagePath": "campus/indoor-maps/main-building-2nd-Floor-im_1796400484992_7is5.webp",
-    "contentType": "image/webp",
-    "sizeBytes": 147482,
-    "updatedAt": "2026-12-04T16:08:18.144Z"
-  },
-  {
     "id": "im_1796400628725_ajau",
     "building": "computer science building",
     "floor": "Ground Floor",
@@ -166,5 +154,17 @@
     "contentType": "image/webp",
     "sizeBytes": 147914,
     "updatedAt": "2026-12-04T16:20:38.063Z"
+  },
+  {
+    "id": "im_1796220268719",
+    "building": "main building",
+    "floor": "2nd floor",
+    "title": "main building",
+    "source": "INFORMATION SCIENCE DEPARTMENT — uploaded while adding location",
+    "note": "Indoor floor map for 2nd floor.",
+    "imagePath": "campus/indoor-maps/main-building-2nd-floor-im_1796220268719.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 147482,
+    "updatedAt": "2026-12-04T16:21:04.026Z"
   }
 ]
