@@ -70,5 +70,17 @@
     "contentType": "image/webp",
     "sizeBytes": 148818,
     "updatedAt": "2026-12-04T15:57:07.389Z"
+  },
+  {
+    "id": "im_1795511252465",
+    "building": "GIRLS WAITING HALL",
+    "floor": "Ground Floor",
+    "title": "GIRLS WAITING HALL",
+    "source": "GIRLS WAITING HALL — uploaded while adding location",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/GIRLS-WAITING-HALL-Ground-Floor-im_1795511252465.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 90608,
+    "updatedAt": "2026-12-04T15:58:01.149Z"
   }
 ]
