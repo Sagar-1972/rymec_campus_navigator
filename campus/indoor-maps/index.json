@@ -108,18 +108,6 @@
     "updatedAt": "2026-12-04T16:06:59.727Z"
   },
   {
-    "id": "im_1796400456851_xbjz",
-    "building": "main building",
-    "floor": "1st Floor",
-    "title": "main building",
-    "source": "87649.png",
-    "note": "Indoor floor map for 1st Floor.",
-    "imagePath": "campus/indoor-maps/main-building-1st-Floor-im_1796400456851_xbjz.webp",
-    "contentType": "image/webp",
-    "sizeBytes": 147914,
-    "updatedAt": "2026-12-04T16:07:39.747Z"
-  },
-  {
     "id": "im_1796400628725_ajau",
     "building": "computer science building",
     "floor": "Ground Floor",
@@ -166,5 +154,17 @@
     "contentType": "image/webp",
     "sizeBytes": 147482,
     "updatedAt": "2026-12-04T16:21:04.026Z"
+  },
+  {
+    "id": "im_1796220114982",
+    "building": "main building",
+    "floor": "1st Floor",
+    "title": "main building",
+    "source": "ELECTRONICS AND COMMUNICATION — uploaded while adding location",
+    "note": "Indoor floor map for 1st Floor.",
+    "imagePath": "campus/indoor-maps/main-building-1st-Floor-im_1796220114982.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 147914,
+    "updatedAt": "2026-12-04T16:21:23.947Z"
   }
 ]
