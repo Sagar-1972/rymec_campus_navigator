@@ -10,5 +10,17 @@
     "contentType": "image/webp",
     "sizeBytes": 846614,
     "updatedAt": "2026-12-04T15:23:59.336Z"
+  },
+  {
+    "id": "im_1791281415464",
+    "building": "Civil block",
+    "floor": "Ground Floor",
+    "title": "Civil block",
+    "source": "CIVIL DEPARTMENT — uploaded while adding location",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/Civil-block-Ground-Floor-im_1791281415464.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 45098,
+    "updatedAt": "2026-12-04T15:41:07.124Z"
   }
 ]
