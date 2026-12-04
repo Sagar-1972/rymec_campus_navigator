@@ -130,5 +130,17 @@
     "contentType": "image/webp",
     "sizeBytes": 147482,
     "updatedAt": "2026-12-04T16:08:18.144Z"
+  },
+  {
+    "id": "im_1796400628725_ajau",
+    "building": "computer science building",
+    "floor": "Ground Floor",
+    "title": "computer science building",
+    "source": "75043.jpg",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/computer-science-building-Ground-Floor-im_1796400628725_ajau.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 83838,
+    "updatedAt": "2026-12-04T16:10:31.938Z"
   }
 ]
