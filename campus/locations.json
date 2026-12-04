@@ -38,7 +38,7 @@
   {
     "id": "canteen",
     "name": "College Canteen",
-    "category": "Facility",
+    "category": "Building",
     "description": "Food and refreshments for students and staff.",
     "building": "Canteen",
     "floor": "Ground Floor",
