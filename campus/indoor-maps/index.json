@@ -168,15 +168,15 @@
     "updatedAt": "2026-12-04T16:23:17.379Z"
   },
   {
-    "id": "im_1796401432260",
+    "id": "im_1796401492727",
     "building": "main building",
     "floor": "Ground Floor",
     "title": "main building",
-    "source": "PLACEMENT OFFICE — uploaded while adding location",
+    "source": "HELP DESK — uploaded while adding location",
     "note": "Indoor floor map for Ground Floor.",
-    "imagePath": "campus/indoor-maps/main-building-Ground-Floor-im_1796401432260.webp",
+    "imagePath": "campus/indoor-maps/main-building-Ground-Floor-im_1796401492727.webp",
     "contentType": "image/webp",
     "sizeBytes": 148818,
-    "updatedAt": "2026-12-04T16:24:06.657Z"
+    "updatedAt": "2026-12-04T16:24:57.069Z"
   }
 ]
