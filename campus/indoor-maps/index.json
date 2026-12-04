@@ -82,5 +82,17 @@
     "contentType": "image/webp",
     "sizeBytes": 90608,
     "updatedAt": "2026-12-04T15:58:01.149Z"
+  },
+  {
+    "id": "im_1795514001203",
+    "building": "bank",
+    "floor": "1st Floor",
+    "title": "bank",
+    "source": "BANK — uploaded while adding location",
+    "note": "Indoor floor map for 1st Floor.",
+    "imagePath": "campus/indoor-maps/bank-1st-Floor-im_1795514001203.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 61074,
+    "updatedAt": "2026-12-04T16:01:28.587Z"
   }
 ]
