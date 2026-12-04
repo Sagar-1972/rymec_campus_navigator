@@ -178,5 +178,17 @@
     "contentType": "image/webp",
     "sizeBytes": 148818,
     "updatedAt": "2026-12-04T16:27:03.320Z"
+  },
+  {
+    "id": "im_1796401681398_2ydl",
+    "building": "Electrical Block",
+    "floor": "Ground Floor",
+    "title": "Electrical Block",
+    "source": "87645.png",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/Electrical-Block-Ground-Floor-im_1796401681398_2ydl.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 115988,
+    "updatedAt": "2026-12-04T16:28:04.835Z"
   }
 ]
