@@ -36,18 +36,6 @@
     "updatedAt": "2026-12-04T15:52:48.238Z"
   },
   {
-    "id": "im_1791283634852",
-    "building": "Canteen",
-    "floor": "Ground Floor",
-    "title": "Canteen",
-    "source": "College Canteen — uploaded while adding location",
-    "note": "Indoor floor map for Ground Floor.",
-    "imagePath": "campus/indoor-maps/Canteen-Ground-Floor-im_1791283634852.webp",
-    "contentType": "image/webp",
-    "sizeBytes": 49864,
-    "updatedAt": "2026-12-04T15:54:59.394Z"
-  },
-  {
     "id": "im_1791283731008",
     "building": "Library Block",
     "floor": "Ground Floor",
@@ -94,5 +82,17 @@
     "contentType": "image/webp",
     "sizeBytes": 61074,
     "updatedAt": "2026-12-04T16:01:28.587Z"
+  },
+  {
+    "id": "im_1791283634852",
+    "building": "Canteen",
+    "floor": "Ground Floor",
+    "title": "Canteen",
+    "source": "College Canteen — uploaded while adding location",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/Canteen-Ground-Floor-im_1791283634852.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 59038,
+    "updatedAt": "2026-12-04T16:02:08.640Z"
   }
 ]
