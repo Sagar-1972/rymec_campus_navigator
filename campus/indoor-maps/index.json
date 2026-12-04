@@ -106,5 +106,17 @@
     "contentType": "image/webp",
     "sizeBytes": 192014,
     "updatedAt": "2026-12-04T16:03:07.624Z"
+  },
+  {
+    "id": "im_1796400248146_7c1k",
+    "building": "Mechanical Block",
+    "floor": "1st Floor",
+    "title": "Mechanical Block",
+    "source": "87629.png",
+    "note": "Indoor floor map for 1st Floor.",
+    "imagePath": "campus/indoor-maps/Mechanical-Block-1st-Floor-im_1796400248146_7c1k.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 118364,
+    "updatedAt": "2026-12-04T16:04:23.247Z"
   }
 ]
