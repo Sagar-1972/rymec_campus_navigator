@@ -94,5 +94,17 @@
     "contentType": "image/webp",
     "sizeBytes": 118364,
     "updatedAt": "2026-12-04T16:04:23.247Z"
+  },
+  {
+    "id": "im_1796400416185_1kdk",
+    "building": "main building",
+    "floor": "Ground Floor",
+    "title": "main building",
+    "source": "87650.png",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/main-building-Ground-Floor-im_1796400416185_1kdk.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 148818,
+    "updatedAt": "2026-12-04T16:06:59.727Z"
   }
 ]
