@@ -68,7 +68,8 @@
       39
     ],
     "map3dVisible": true,
-    "map3dLabel": ""
+    "map3dLabel": "",
+    "indoorMapId": "im_1796399824613"
   },
   {
     "id": "parking",
