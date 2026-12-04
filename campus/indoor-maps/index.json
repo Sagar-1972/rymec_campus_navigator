@@ -154,5 +154,17 @@
     "contentType": "image/webp",
     "sizeBytes": 158912,
     "updatedAt": "2026-12-04T16:12:59.034Z"
+  },
+  {
+    "id": "im_1796141219736",
+    "building": "AIML Block",
+    "floor": "1st floor",
+    "title": "AIML Block",
+    "source": "AIML department — uploaded while adding location",
+    "note": "Indoor floor map for 1st floor.",
+    "imagePath": "campus/indoor-maps/AIML-Block-1st-floor-im_1796141219736.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 147914,
+    "updatedAt": "2026-12-04T16:20:38.063Z"
   }
 ]
