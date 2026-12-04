@@ -20,7 +20,7 @@
   {
     "id": "library",
     "name": "Central Library",
-    "category": "Facility",
+    "category": "Building",
     "description": "Books, digital resources and study spaces.",
     "building": "Library Block",
     "floor": "Ground Floor",
