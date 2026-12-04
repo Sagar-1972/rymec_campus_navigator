@@ -1,737 +1,375 @@
 [
   {
-    "id": "main",
-    "name": "Main Block",
-    "category": "Building",
-    "description": "Main academic and administrative block.",
-    "building": "Main Block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1575351,
-    "lng": 76.8912971,
-    "indoorMapId": "im_1794904552204",
-    "map3dPos": [
-      52.5,
-      33.2
-    ],
-    "map3dVisible": true,
-    "map3dLabel": ""
+    "id": "r1790819747886",
+    "name": "Campus path 1",
+    "type": "walking",
+    "points": [
+      [
+        15.1572874,
+        76.889794
+      ],
+      [
+        15.1574893,
+        76.8897779
+      ],
+      [
+        15.1575307,
+        76.8900408
+      ],
+      [
+        15.1575617,
+        76.8902554
+      ],
+      [
+        15.1577429,
+        76.8903144
+      ],
+      [
+        15.1578671,
+        76.8904432
+      ],
+      [
+        15.1579085,
+        76.8905934
+      ],
+      [
+        15.1578567,
+        76.8907651
+      ],
+      [
+        15.1577584,
+        76.8909368
+      ],
+      [
+        15.1575876,
+        76.8909851
+      ],
+      [
+        15.1575514,
+        76.8911461
+      ]
+    ]
   },
   {
-    "id": "library",
-    "name": "Central Library",
-    "category": "Facility",
-    "description": "Books, digital resources and study spaces.",
-    "building": "Library Block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.158,
-    "lng": 76.8908001,
-    "indoorMapId": "im_1791283731008",
-    "map3dPos": [
-      21,
-      39
-    ],
-    "map3dVisible": true,
-    "map3dLabel": ""
+    "id": "r1790819781743",
+    "name": "Campus path 2",
+    "type": "walking",
+    "points": [
+      [
+        15.1575392,
+        76.8911346
+      ],
+      [
+        15.1574771,
+        76.8909924
+      ],
+      [
+        15.1574046,
+        76.8909414
+      ],
+      [
+        15.1573192,
+        76.8908663
+      ],
+      [
+        15.1572416,
+        76.8907778
+      ],
+      [
+        15.1572183,
+        76.890649
+      ],
+      [
+        15.1572349,
+        76.890439
+      ],
+      [
+        15.1573488,
+        76.8903478
+      ],
+      [
+        15.1575351,
+        76.8902459
+      ]
+    ]
   },
   {
-    "id": "canteen",
-    "name": "College Canteen",
-    "category": "Facility",
-    "description": "Food and refreshments for students and staff.",
-    "building": "Canteen",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1578846,
-    "lng": 76.8902986,
-    "indoorMapId": "im_1791283634852",
-    "map3dPos": [
-      28.9,
-      59.1
-    ],
-    "map3dVisible": true,
-    "map3dLabel": "College canteen"
+    "id": "r1790819806895",
+    "name": "Campus path 3",
+    "type": "walking",
+    "points": [
+      [
+        15.1575417,
+        76.8902413
+      ],
+      [
+        15.1575624,
+        76.8901903
+      ]
+    ]
   },
   {
-    "id": "principal",
-    "name": "Principal Office",
-    "category": "Office",
-    "description": "Principal and administration office.",
-    "building": "Main Block",
-    "floor": "1st Floor",
-    "room": "",
-    "lat": 15.1571495,
-    "lng": 76.8912456,
-    "map3dPos": [
-      65.7,
-      39
-    ],
-    "map3dVisible": true,
-    "map3dLabel": ""
+    "id": "r1790819822925",
+    "name": "Campus path 4",
+    "type": "walking",
+    "points": [
+      [
+        15.1575417,
+        76.8901178
+      ],
+      [
+        15.1571018,
+        76.8901447
+      ],
+      [
+        15.1569297,
+        76.8901223
+      ]
+    ]
   },
   {
-    "id": "parking",
-    "name": "Student Parking",
-    "category": "Facility",
-    "description": "Parking area for students.",
-    "building": "Parking Area",
-    "floor": "Ground",
-    "room": "",
-    "lat": 15.1575967,
-    "lng": 76.889681,
-    "map3dPos": [
-      41.2,
-      10.7
-    ],
-    "map3dVisible": true,
-    "map3dLabel": "Parking"
+    "id": "r1790819835920",
+    "name": "Campus path 5",
+    "type": "walking",
+    "points": [
+      [
+        15.1575494,
+        76.8901152
+      ],
+      [
+        15.1578418,
+        76.8901044
+      ],
+      [
+        15.157847,
+        76.8902869
+      ]
+    ]
   },
   {
-    "id": "p1791281339126",
-    "name": "CIVIL DEPARTMENT",
-    "category": "Building",
-    "description": "",
-    "building": "Civil block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1575848,
-    "lng": 76.8893907,
-    "indoorMapId": "im_1791281415464",
-    "map3dPos": [
-      32.3,
-      88.4
-    ],
-    "map3dVisible": true,
-    "map3dLabel": ""
+    "id": "r1790819855874",
+    "name": "Campus path 6",
+    "type": "walking",
+    "points": [
+      [
+        15.1575028,
+        76.8897825
+      ],
+      [
+        15.1574537,
+        76.889533
+      ],
+      [
+        15.1576064,
+        76.8894901
+      ]
+    ]
   },
   {
-    "id": "p1791282837057",
-    "name": "Mechanical Department",
-    "category": "Building",
-    "description": "department of mechanical department",
-    "building": "mechanical block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1580541,
-    "lng": 76.8908969,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
+    "id": "r1790819869304",
+    "name": "Campus path 7",
+    "type": "walking",
+    "points": [
+      [
+        15.1575261,
+        76.8899274
+      ],
+      [
+        15.1578971,
+        76.8899346
+      ]
+    ]
   },
   {
-    "id": "p1791283335810",
-    "name": "ELECTRICAL DEPARTMENT",
-    "category": "Building",
-    "description": "department of electrical department",
-    "building": "electrical block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1579882,
-    "lng": 76.8898548,
-    "indoorMapId": "im_1791881837184",
-    "map3dPos": [
-      35.6,
-      74.6
-    ],
-    "map3dVisible": true,
-    "map3dLabel": ""
+    "id": "r1790819917013",
+    "name": "Campus path 8",
+    "type": "walking",
+    "points": [
+      [
+        15.1579092,
+        76.8905686
+      ],
+      [
+        15.1580412,
+        76.8905767
+      ],
+      [
+        15.1582275,
+        76.890574
+      ]
+    ]
   },
   {
-    "id": "p1791283760370",
-    "name": "GIRLS WAITING HALL",
-    "category": "Facility",
-    "description": "A CONFORTABLE AND SAFE SPACE FOR FEMALE STUDENTS TO RELAX",
-    "building": "GIRLS WAITING HALL",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1570779,
-    "lng": 76.890771,
-    "indoorMapId": "im_1795511252465",
-    "map3dPos": [
-      77.1,
-      51.8
-    ],
-    "map3dVisible": true,
-    "map3dLabel": ""
+    "id": "r1790819928656",
+    "name": "Campus path 9",
+    "type": "walking",
+    "points": [
+      [
+        15.1580232,
+        76.8905712
+      ],
+      [
+        15.1580257,
+        76.8908368
+      ]
+    ]
   },
   {
-    "id": "p1795511831936",
-    "name": "Mechanical Department",
-    "category": "Building",
-    "description": "department of mechanical engineering",
-    "building": "mechanical block",
-    "floor": "1st Floor",
-    "room": "",
-    "lat": 15.1580541,
-    "lng": 76.8908969,
-    "indoorMapId": "im_1795511993831",
-    "map3dPos": [
-      23.5,
-      24.7
-    ],
-    "map3dVisible": true,
-    "map3dLabel": ""
+    "id": "r1790819941151",
+    "name": "Campus path 10",
+    "type": "walking",
+    "points": [
+      [
+        15.1578342,
+        76.8908126
+      ],
+      [
+        15.1579998,
+        76.8908287
+      ]
+    ]
   },
   {
-    "id": "p1795512686066",
-    "name": "ELECTRICAL DEPARTMENT",
-    "category": "Building",
-    "description": "department of electrical department",
-    "building": "electrical block",
-    "floor": "1st Floor",
-    "room": "",
-    "lat": 15.1579214,
-    "lng": 76.8898559,
-    "indoorMapId": "im_1795512804821",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
+    "id": "r1790819958317",
+    "name": "Campus path 11",
+    "type": "walking",
+    "points": [
+      [
+        15.1578238,
+        76.8904103
+      ],
+      [
+        15.1578471,
+        76.8902896
+      ]
+    ]
   },
   {
-    "id": "p1795513113762",
-    "name": "PG BLOCK",
-    "category": "Building",
-    "description": "MTECH and MBA department",
-    "building": "PG building",
-    "floor": "1st Floor",
-    "room": "",
-    "lat": 15.1580329,
-    "lng": 76.8907584,
-    "indoorMapId": "im_1795513381519",
-    "map3dPos": [
-      20.1,
-      47.9
-    ],
-    "map3dVisible": true,
-    "map3dLabel": ""
+    "id": "r1790819970316",
+    "name": "Campus path 12",
+    "type": "walking",
+    "points": [
+      [
+        15.1578549,
+        76.8901635
+      ],
+      [
+        15.158005,
+        76.8901876
+      ]
+    ]
   },
   {
-    "id": "p1795513737627",
-    "name": "BANK",
-    "category": "Building",
-    "description": "facility for secure financial transactions, deposits, withdrawals and other bank services",
-    "building": "bank",
-    "floor": "1st Floor",
-    "room": "",
-    "lat": 15.1579369,
-    "lng": 76.8903038,
-    "indoorMapId": "im_1795514001203",
-    "map3dPos": [
-      22.3,
-      64.3
-    ],
-    "map3dVisible": true,
-    "map3dLabel": "Bank"
+    "id": "r1790819992233",
+    "name": "Campus path 13",
+    "type": "walking",
+    "points": [
+      [
+        15.1575609,
+        76.8924459
+      ],
+      [
+        15.1575557,
+        76.8921078
+      ],
+      [
+        15.1571986,
+        76.8920595
+      ]
+    ]
   },
   {
-    "id": "p1795514084109",
-    "name": "COMPUTER SCIENCE AND ENGINEERING",
-    "category": "Building",
-    "description": "department of computer science",
-    "building": "computer science building",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1572847,
-    "lng": 76.8895876,
-    "indoorMapId": "im_1795514335050",
-    "map3dPos": [
-      66,
-      88.3
-    ],
-    "map3dVisible": true,
-    "map3dLabel": "CSE/ISE/DS/Cyber Scerurity"
+    "id": "r1790819999737",
+    "name": "Campus path 14",
+    "type": "walking",
+    "points": [
+      [
+        15.1575712,
+        76.8920968
+      ],
+      [
+        15.1578973,
+        76.8920378
+      ]
+    ]
   },
   {
-    "id": "p1796088975202",
-    "name": "Cafeteria",
-    "category": "Facility",
-    "description": "",
-    "building": "",
-    "floor": "",
-    "room": "",
-    "lat": 15.1569266,
-    "lng": 76.8900025,
-    "map3dPos": [
-      77.2,
-      78.6
-    ],
-    "map3dVisible": true,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796121443188",
-    "name": "AIML department",
-    "category": "Building",
-    "description": "",
-    "building": "AIML Block",
-    "floor": "1st floor",
-    "room": "",
-    "lat": 15.157275,
-    "lng": 76.8914103,
-    "indoorMapId": "im_1796141219736",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796219867638",
-    "name": "ELECTRONICS AND COMMUNICATION",
-    "category": "Building",
-    "description": "Electronics and communication department and classrooms",
-    "building": "main building",
-    "floor": "1st Floor",
-    "room": "",
-    "lat": 15.1516955,
-    "lng": 76.9362098,
-    "indoorMapId": "im_1796220114982",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796220199697",
-    "name": "INFORMATION SCIENCE DEPARTMENT",
-    "category": "Building",
-    "description": "IS department and classrooms",
-    "building": "main building",
-    "floor": "2nd floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "indoorMapId": "im_1796220268719",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796220384130",
-    "name": "CYBER SECURITY DEPARTMENT",
-    "category": "Building",
-    "description": "Cyber security department and classroom",
-    "building": "cyber security",
-    "floor": "",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796220727420",
-    "name": "DATA SCIENCE DEPARTMENT",
-    "category": "Building",
-    "description": "data science department and classrooms",
-    "building": "main building",
-    "floor": "1st Floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796357257550",
-    "name": "Chairman Office",
-    "category": "Office",
-    "description": "",
-    "building": "Main Block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1571966,
-    "lng": 76.8912604,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796357575479",
-    "name": "LH-01",
-    "category": "Classroom",
-    "description": "",
-    "building": "Main Block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796357613776",
-    "name": "LH-02",
-    "category": "Classroom",
-    "description": "",
-    "building": "Main Block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1519339,
-    "lng": 76.9374425,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796357633186",
-    "name": "CHEMISTRY LAB",
-    "category": "Laboratory",
-    "description": "chemistry lab",
-    "building": "main building",
-    "floor": "1st Floor",
-    "room": "",
-    "lat": 15.1519339,
-    "lng": 76.9374425,
-    "indoorMapId": "im_1796357716647",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796357765090",
-    "name": "PHYSICS LAB",
-    "category": "Laboratory",
-    "description": "physics lab",
-    "building": "main building",
-    "floor": "1st Floor",
-    "room": "",
-    "lat": 15.1519339,
-    "lng": 76.9374425,
-    "indoorMapId": "im_1796357847781",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796357863071",
-    "name": "CSE UNIX LAB",
-    "category": "Laboratory",
-    "description": "COMPUTER LAB",
-    "building": "CSE Block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "indoorMapId": "im_1796357934034",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796357945898",
-    "name": "CSE CELONIS LAB",
-    "category": "Laboratory",
-    "description": "computer lab",
-    "building": "CSE Block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "indoorMapId": "im_1796357992650",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796358006909",
-    "name": "CSE MICROPROCESSOR LAB",
-    "category": "Laboratory",
-    "description": "computer lab",
-    "building": "CSE Block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "indoorMapId": "im_1796358056692",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796358178808",
-    "name": "AIML LAB",
-    "category": "Laboratory",
-    "description": "computer lab",
-    "building": "CSE Block",
-    "floor": "1st Floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "indoorMapId": "im_1796358218200",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796358238799",
-    "name": "MTECH LAB",
-    "category": "Laboratory",
-    "description": "MTECH lab",
-    "building": "CSE Block",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "indoorMapId": "im_1796358318215",
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796358762749",
-    "name": "PLACEMENT OFFICE",
-    "category": "Office",
-    "description": "placement office",
-    "building": "main building",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796358968953",
-    "name": "LH-03",
-    "category": "Classroom",
-    "description": "",
-    "building": "Main Block",
-    "floor": "",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796359060968",
-    "name": "LH-04",
-    "category": "Classroom",
-    "description": "",
-    "building": "Main Block",
-    "floor": "",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796359101112",
-    "name": "LH-05",
-    "category": "Classroom",
-    "description": "",
-    "building": "Main Block",
-    "floor": "",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796359154328",
-    "name": "LH-06",
-    "category": "Classroom",
-    "description": "",
-    "building": "Main Block",
-    "floor": "",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796359176214",
-    "name": "LH-07",
-    "category": "Classroom",
-    "description": "",
-    "building": "Main Block",
-    "floor": "",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796359197049",
-    "name": "LH-08",
-    "category": "Classroom",
-    "description": "",
-    "building": "Main Block",
-    "floor": "",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796359227668",
-    "name": "LH-09",
-    "category": "Classroom",
-    "description": "",
-    "building": "Main Block",
-    "floor": "",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796359253767",
-    "name": "LH-10",
-    "category": "Classroom",
-    "description": "",
-    "building": "Main Block",
-    "floor": "",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796359531360",
-    "name": "ADMISSION SECTION",
-    "category": "Office",
-    "description": "admission block",
-    "building": "main building",
-    "floor": "",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      70.4,
-      32
-    ],
-    "map3dVisible": true,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796359576805",
-    "name": "HELP DESK",
-    "category": "Office",
-    "description": "help desk",
-    "building": "main building",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
-  },
-  {
-    "id": "p1796359618054",
-    "name": "EXAM SECTION",
-    "category": "Office",
-    "description": "exam section",
-    "building": "main building",
-    "floor": "Ground Floor",
-    "room": "",
-    "lat": 15.1394,
-    "lng": 76.9214,
-    "map3dPos": [
-      50,
-      50
-    ],
-    "map3dVisible": false,
-    "map3dLabel": ""
+    "id": "r1790820071341",
+    "name": "Campus path 15",
+    "type": "vehicle",
+    "points": [
+      [
+        15.1571519,
+        76.8899561
+      ],
+      [
+        15.1574832,
+        76.88994
+      ],
+      [
+        15.1575401,
+        76.8899453
+      ],
+      [
+        15.1575504,
+        76.8901063
+      ],
+      [
+        15.157095,
+        76.8901653
+      ],
+      [
+        15.1566758,
+        76.8901921
+      ],
+      [
+        15.1556946,
+        76.8901851
+      ],
+      [
+        15.1550318,
+        76.8902387
+      ],
+      [
+        15.1550318,
+        76.8921703
+      ],
+      [
+        15.1575471,
+        76.8925137
+      ],
+      [
+        15.1601762,
+        76.8931146
+      ],
+      [
+        15.1606006,
+        76.8922025
+      ],
+      [
+        15.1606523,
+        76.8912367
+      ],
+      [
+        15.1606937,
+        76.8903138
+      ],
+      [
+        15.1607041,
+        76.8899704
+      ],
+      [
+        15.159845,
+        76.8900026
+      ],
+      [
+        15.1592757,
+        76.8900133
+      ],
+      [
+        15.1576506,
+        76.8900885
+      ]
+    ]
   }
 ]
