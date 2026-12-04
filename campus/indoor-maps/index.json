@@ -24,18 +24,6 @@
     "updatedAt": "2026-12-04T15:41:07.124Z"
   },
   {
-    "id": "im_1794904552204",
-    "building": "Main Block",
-    "floor": "Second floor",
-    "title": "Main Block",
-    "source": "Main Block — uploaded while adding location",
-    "note": "Indoor floor map for Second floor.",
-    "imagePath": "campus/indoor-maps/Main-Block-Second-floor-im_1794904552204.webp",
-    "contentType": "image/webp",
-    "sizeBytes": 147482,
-    "updatedAt": "2026-12-04T15:48:38.910Z"
-  },
-  {
     "id": "im_1796399565051_wrqr",
     "building": "main building",
     "floor": "2nd Floor",
