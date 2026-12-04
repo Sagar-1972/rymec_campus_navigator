@@ -94,5 +94,17 @@
     "contentType": "image/webp",
     "sizeBytes": 59038,
     "updatedAt": "2026-12-04T16:02:08.640Z"
+  },
+  {
+    "id": "im_1796400184651_a4e5",
+    "building": "Mechanical Block",
+    "floor": "Ground Floor",
+    "title": "Mechanical Block",
+    "source": "87635.png",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/Mechanical-Block-Ground-Floor-im_1796400184651_a4e5.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 192014,
+    "updatedAt": "2026-12-04T16:03:07.624Z"
   }
 ]
