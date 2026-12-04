@@ -46,5 +46,17 @@
     "contentType": "image/webp",
     "sizeBytes": 49864,
     "updatedAt": "2026-12-04T15:54:59.394Z"
+  },
+  {
+    "id": "im_1791283731008",
+    "building": "Library Block",
+    "floor": "Ground Floor",
+    "title": "Library Block",
+    "source": "Central Library — uploaded while adding location",
+    "note": "Indoor floor map for Ground Floor.",
+    "imagePath": "campus/indoor-maps/Library-Block-Ground-Floor-im_1791283731008.webp",
+    "contentType": "image/webp",
+    "sizeBytes": 95500,
+    "updatedAt": "2026-12-04T15:56:15.109Z"
   }
 ]
