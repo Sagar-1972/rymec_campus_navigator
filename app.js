@@ -583,6 +583,7 @@ const app = {
     const selected=(guide.floors.find(f=>this.normalizeIndoorValue(f)===this.normalizeIndoorValue(floor)) || floor || guide.floors[0]);
     const modal=document.createElement("div");
     modal.className="modal";
+    modal.style.zIndex="3500";
     const imageForFloor = f => (guide.maps && guide.maps[f]) || guide.image;
     modal.innerHTML=`<div class="modal-card indoor-modal-card">
       <div class="modal-head"><div><h3>🏢 ${this.escape(guide.title)}</h3><p class="muted" style="margin:4px 0 0">Indoor floor guide — ${this.escape(selected)}</p></div><button type="button" data-close>×</button></div>
@@ -1253,7 +1254,7 @@ const app = {
 
     const modal = document.createElement('div');
     modal.id = 'marker3dManagerModal';
-    modal.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.72);padding:16px;box-sizing:border-box;';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:3100;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.72);padding:16px;box-sizing:border-box;';
 
     const esc = v => this.escape(String(v ?? ''));
     const attr = v => this.escapeAttr(String(v ?? ''));
@@ -1479,7 +1480,7 @@ const app = {
     if(existing) existing.remove();
     const modal=document.createElement('div');
     modal.id='indoorManagerModal';
-    modal.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.68);padding:18px;box-sizing:border-box;';
+    modal.style.cssText='position:fixed;inset:0;z-index:3100;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.68);padding:18px;box-sizing:border-box;';
 
     const campusBuildings=[...new Set((Array.isArray(this.places)?this.places:[]).map(p=>String(p.building||'').trim()).filter(Boolean))];
     const knownBuildings=['Main Block','CS/ES/IS Block','Library & PG Block','Electrical Block','Civil Engineering Block','Mechanical Block','Canteen','Girls Waiting Hall','Generator Room','Polytechnic','Old MEC Block','Old Civil Block','Boys Hostel','PU College','Auditorium','Indoor Stadium','IGNO Centre'];
@@ -1714,7 +1715,7 @@ const app = {
     if(existing) existing.remove();
     const modal=document.createElement('div');
     modal.id='userIndoorModal';
-    modal.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.68);padding:18px;box-sizing:border-box;';
+    modal.style.cssText='position:fixed;inset:0;z-index:3200;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.68);padding:18px;box-sizing:border-box;';
     const maps=Array.isArray(this.indoorMaps)?this.indoorMaps:[];
     const buildings=[...new Set(maps.map(m=>m.building).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
     const esc=v=>this.escape(String(v??''));
